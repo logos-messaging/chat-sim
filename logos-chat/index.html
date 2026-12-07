@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>chat-sim: over main</title>
+<style>
+:root{color-scheme:light dark;--fg:#1f2328;--muted:#59636e;--bg:#fff;--box:#f6f8fa;--line:#d1d9e0;--link:#0969da;--good:#1a7f37;--bad:#cf222e;--none:#9a6700;--good-bg:#dafbe1;--bad-bg:#ffebe9;--none-bg:#fff8c5;--neutral-bg:#eaeef2;--grid:#e6e9ed;--rate-2:#3987e5;--v2:#2a78d6;--v3:#eb6834;--w0:#cde2fb;--w1:#9ec5f4;--w2:#6da7ec;--w3:#3987e5;--w4:#1c5cab;--w5:#0d366b;--w-ink-light:#1f2328;--w-ink-dark:#fff}
+@media (prefers-color-scheme:dark){:root{--fg:#f0f6fc;--muted:#9198a1;--bg:#0d1117;--box:#151b23;--line:#3d444d;--link:#4493f8;--good:#3fb950;--bad:#f85149;--none:#d29922;--good-bg:#12261e;--bad-bg:#2d1416;--none-bg:#2a2111;--neutral-bg:#1c2128;--grid:#21262d;--rate-2:#6da7ec;--v2:#3987e5;--v3:#d95926;--w0:#184f95;--w1:#256abf;--w2:#3987e5;--w3:#6da7ec;--w4:#9ec5f4;--w5:#cde2fb;--w-ink-light:#fff;--w-ink-dark:#0d1117}}
+body{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem;color:var(--fg);
+background:var(--bg);font:15px/1.5 system-ui,sans-serif}
+a{color:var(--link)}
+h1{overflow-wrap:anywhere}
+h2{margin-top:2.5rem}
+h3{margin-top:2rem}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{margin:.25rem 0 1rem;padding:.75rem;overflow-x:auto;font-size:12px;line-height:1.45;
+background:var(--box);border:1px solid var(--line);border-radius:6px}
+.wide{overflow-x:auto}
+table{border-collapse:collapse}
+th,td{padding:.3rem 1.25rem .3rem 0;border-bottom:1px solid var(--line);text-align:left;
+vertical-align:top}
+summary{cursor:pointer}
+.file{margin:.75rem 0 0}
+.muted{color:var(--muted)}
+.good{color:var(--good)}
+.bad{color:var(--bad)}
+.none{color:var(--none)}
+
+.lead{font-size:16px}
+.chart svg{display:block;max-width:100%;height:auto}
+.chart text{font-size:11px;font-variant-numeric:tabular-nums}
+.caption{color:var(--muted);font-size:13px;margin:.4rem 0 0;max-width:52rem}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.1rem;margin:0 0 .5rem;
+font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend svg{display:inline-block}
+.panels{display:flex;flex-wrap:wrap;gap:12px}
+.panel p{display:flex;align-items:center;gap:.4rem;margin:0 0 2px 28px;font-size:13px}
+.grid{stroke:var(--grid)}
+.axis{fill:var(--muted)}
+.chart .small{font-size:10px}
+.label{fill:var(--fg)}
+.note{fill:var(--muted)}
+.leader{stroke:var(--line)}
+.hit{fill:none;pointer-events:all}
+.series{fill:none;stroke:var(--hue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.marker,.key{fill:var(--hue)}
+.marker{stroke:var(--bg);stroke-width:2}
+.cell rect{fill:var(--cell)}
+.chart .cell text{fill:currentColor;font-size:12px}
+.cell .whole{fill:currentColor}
+.cell .behind{fill:none;stroke:currentColor;stroke-width:1.5}
+.bin0{--cell:var(--w0);color:var(--w-ink-light)}
+.bin1{--cell:var(--w1);color:var(--w-ink-light)}
+.bin2{--cell:var(--w2);color:var(--w-ink-light)}
+.bin3{--cell:var(--w3);color:var(--w-ink-dark)}
+.bin4{--cell:var(--w4);color:var(--w-ink-dark)}
+.bin5{--cell:var(--w5);color:var(--w-ink-dark)}
+.empty{--cell:var(--box);color:var(--muted)}
+.empty rect{stroke:var(--line);stroke-dasharray:3 2}
+.chart svg+.legend{margin-top:.5rem}
+
+.facts code{font-size:13px}
+.verdict{font-size:1.1em}
+.side{margin:.75rem 0 .25rem;color:var(--muted);font-size:13px}
+details{margin:.75rem 0}
+details.run>summary{font-size:1.1em;font-weight:600}
+summary span{font-weight:normal;margin-left:.4rem}
+details.text>summary{font-size:13px;color:var(--muted)}
+.who{font-size:14px;margin:.4rem 0}
+.lines,.runs,.rates,.rounds{font-size:14px}
+.lines th,.lines td,.rounds th,.rounds td{padding:.15rem 1rem .15rem 0}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.rates th[colspan]{text-align:center}
+.rates td,.runs td.n{white-space:nowrap}
+.reading{max-width:52rem;color:var(--muted)}
+
+.tree path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.tree.head path{stroke:var(--rate-2)}
+.tree.head circle{fill:var(--rate-2)}
+.v2 .tree.head path{stroke:var(--v2)}
+.v2 .tree.head circle{fill:var(--v2)}
+.v3 .tree.head path{stroke:var(--v3)}
+.v3 .tree.head circle{fill:var(--v3)}
+.tree.base path{stroke:var(--muted)}
+.tree.base circle{fill:var(--muted)}
+.tree.sketch path{stroke-dasharray:3 3}
+.epoch{stroke:var(--grid)}
+.strong{font-weight:600}
+.ring rect{fill:var(--bg);stroke:var(--line)}
+.ring circle{fill:none;stroke:var(--muted);stroke-width:1.25}
+.ring text{fill:var(--muted);font-size:10px}
+.fell circle{fill:var(--bg);stroke:var(--muted);stroke-width:1.5}
+.mark{stroke:var(--fg)}
+.rule{stroke:var(--line)}
+
+.verdicts{margin:1rem 0 0;padding:0;list-style:none;font-size:16px}
+.verdicts li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}
+.verdicts li>b{min-width:5rem}
+.verdicts .muted{flex:1 1 20rem;font-size:14px}
+.chip{padding:1px 8px;border-radius:2em;font-size:12px;font-weight:600;white-space:nowrap;
+background:var(--neutral-bg);color:var(--muted)}
+.chip.moved,.chip.within{color:var(--fg)}
+.chip.later{background:var(--good-bg);color:var(--good)}
+.chip.earlier{background:var(--bad-bg);color:var(--bad)}
+.chip.unbuilt{background:var(--none-bg);color:var(--none)}
+#runs>.legend{margin:1rem 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.forks{display:flex;flex-direction:column;gap:10px;width:max-content}
+.forks>div{display:flex;align-items:flex-start;gap:10px}
+.forks .rate{width:116px}
+.forks .seed{width:306px;padding:0 9px;font-size:12px;color:var(--muted)}
+.forks .seed b{color:var(--fg)}
+.forks .vacant{width:324px}
+.forks>details{margin:0}
+.forks>details>summary{margin-left:126px;font-size:12px;color:var(--link)}
+.forks>details>div{display:flex;align-items:flex-start;gap:10px;margin-top:10px}
+.ds{display:flex;gap:4px;margin:0 0 4px}
+.d{display:flex;flex-direction:column;align-items:center;min-width:26px;padding:1px 4px 2px;
+border:1px solid var(--line);border-radius:4px;font-size:12px;font-weight:600;
+font-variant-numeric:tabular-nums;color:var(--fg);text-decoration:none}
+.d span{font-size:10px;font-weight:400;color:var(--muted)}
+.d:hover{border-color:var(--link)}
+.d.moved{border-color:var(--fg)}
+.d.later{background:var(--good-bg);color:var(--good)}
+.d.earlier{background:var(--bad-bg);color:var(--bad)}
+.d.none{background:var(--none-bg);color:var(--none)}
+.chart .forks svg{display:block;max-width:none}
+.fork{padding:6px 8px 8px;border:1px solid var(--line);border-radius:6px;color:var(--fg);
+text-decoration:none}
+a.fork:hover{border-color:var(--link)}
+.fork a:hover .hit{fill:var(--link);fill-opacity:.08}
+.fork.moved{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.fork.unbuilt{border-color:var(--none);border-style:dashed}
+.said{display:flex;align-items:center;gap:6px;height:20px;margin:0 0 2px;font-size:12px;
+color:var(--muted);white-space:nowrap}
+.said b{color:var(--fg)}
+.fork .said{max-width:306px}
+.fork .said>span:not(.chip){min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rate .said{font-size:13px}
+.outlined{padding:0 6px;border:1px solid var(--fg);border-radius:4px;
+box-shadow:0 0 0 1px var(--fg)}
+.ran{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.75rem 0 .25rem;
+font-size:16px}
+.how{max-width:52rem;margin:.25rem 0 .5rem;padding-left:1.25rem}
+.about{max-width:52rem;margin:0 0 1rem}
+#scenarios+.lead{max-width:52rem}
+.about a{white-space:nowrap}
+
+.v2{--hue:var(--v2)}
+.v3{--hue:var(--v3)}
+.now{margin:.75rem 0 0}
+.now th{font-size:13px;color:var(--muted)}
+.now th,.now td{padding:.5rem 2.5rem .5rem 0}
+.now td b{display:block;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+.now td small{display:block;font-size:12px;color:var(--muted)}
+.now .name{font-weight:600;white-space:nowrap;vertical-align:middle}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;
+background:var(--hue)}
+.typical{display:block;width:150px;margin:5px 0 3px;border-radius:4px}
+.typical svg{display:block}
+a.typical:hover{background:var(--box)}
+.since{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:1rem 0 0}
+.trend .band{fill:var(--hue);opacity:.14}
+.trend .goal{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.wash{fill:var(--muted);opacity:.18}
+.any{fill:var(--muted)}
+.results{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;max-width:52rem;
+margin:.5rem 0 1rem;font-size:13px;color:var(--muted)}
+.changes td{font-variant-numeric:tabular-nums}
+.changes .when,.changes .pr a,.changes td:last-child{white-space:nowrap}
+.changes .pr{min-width:12rem}
+.changes .quiet td{color:var(--muted)}
+.changes .rates{display:grid;grid-template-columns:repeat(3,max-content);align-items:center;
+gap:2px 12px;margin:6px 0 4px;font-size:13px}
+.tally{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.tally .earlier{fill:var(--bad)}
+.tally .tied{fill:var(--line)}
+.tally .later{fill:var(--good)}
+details .forks{margin:.5rem 0 1rem}
+.pairs{font-size:14px}
+.pairs th,.pairs td{padding:.15rem 1.25rem .15rem 0;white-space:nowrap}
+.dumb .before{fill:var(--bg);stroke:var(--hue);stroke-width:2}
+.dumb .after{fill:var(--hue)}
+.dumb .link{stroke:var(--hue);stroke-width:2;stroke-linecap:round;opacity:.45}
+</style>
+</head>
+<body>
+<p class="muted"><a href="../">chat-sim</a> / <a href="../guide/">Guide</a></p>
+<h1>Over main</h1>
+<p class="lead">How many epochs a growing group of logos-chat clients lasts before it first forks. <b>The goal is 50.</b></p>
+<section id="now">
+<h2>Now</h2>
+<p class="facts">main <a href="https://github.com/logos-messaging/logos-chat/commit/df2e5c3eb26fdf96ee2ab272591f1864be909bdc"><code>df2e5c3</code></a> · <a href="https://github.com/logos-messaging/logos-chat/pull/375">#375</a> docs(client): drop stale GroupV3 removal caveat · 2026-12-05 04:29 UTC · <a href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></p>
+<table class="now">
+<thead><tr><th></th><th>no loss</th><th>0.5% loss</th><th>1% loss</th><th>5% loss</th></tr></thead>
+<tbody>
+<tr class="v2"><td class="name"><span class="dot"></span>GroupV2</td><td><b>50</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-0pct/1/" title="GroupV2 0%, seed 0: 50 whole"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12" width="150" height="12" role="img" aria-label="The tree of GroupV2 0%, seed 0"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="12"/><g class="tree head"><g><title>trunk: 103 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="3.40"/><circle cx="147.0" cy="6.0" r="2.45"/></g></g></svg></a><small>no fork in 3 of 3 runs · seed 0 drawn</small></td><td><b>8.5</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-0.5pct/4/" title="GroupV2 0.5%, seed 3: split at 9, 5 lines and 10 of 39 members off the trunk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="150" height="42" role="img" aria-label="The tree of GroupV2 0.5%, seed 3"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="42"/><g class="tree head"><g><title>line 1, off the trunk: 2 members, epochs 9 to 10</title><path d="M28.9 6.0V36.0H31.8" stroke-width="1.51"/><circle cx="31.8" cy="36.0" r="1.50"/></g><g><title>line 2, off the trunk: 4 members, epochs 15 to 16</title><path d="M46.2 6.0V30.0H49.1" stroke-width="1.63"/><circle cx="49.1" cy="30.0" r="1.57"/></g><g><title>line 4, off the trunk: 1 member, epoch 17</title><path d="M52.0 6.0V24.0H52.0" stroke-width="1.42"/><circle cx="52.0" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 18</title><path d="M54.8 6.0V18.0H54.8" stroke-width="1.42"/><circle cx="54.8" cy="18.0" r="1.50"/></g><g><title>line 5, off the trunk: 1 member, epoch 18</title><path d="M54.8 6.0V12.0H54.8" stroke-width="1.42"/><circle cx="54.8" cy="12.0" r="1.50"/></g><g><title>trunk: 30 members, epochs 0 to 19</title><path d="M3.0 6.0H57.7" stroke-width="2.39"/><circle cx="57.7" cy="6.0" r="1.94"/></g></g></svg></a><small>20 runs · seed 3 drawn</small></td><td><b>7</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-1pct/5/" title="GroupV2 1%, seed 4: split at 8, 5 lines and 12 of 32 members off the trunk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="150" height="42" role="img" aria-label="The tree of GroupV2 1%, seed 4"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="42"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 8</title><path d="M26.0 6.0V36.0H26.0" stroke-width="1.42"/><circle cx="26.0" cy="36.0" r="1.50"/></g><g><title>line 2, off the trunk: 5 members, epochs 9 to 11</title><path d="M28.9 6.0V30.0H34.7" stroke-width="1.68"/><circle cx="34.7" cy="30.0" r="1.59"/></g><g><title>line 3, off the trunk: 1 member, epoch 14</title><path d="M43.3 6.0V24.0H43.3" stroke-width="1.42"/><circle cx="43.3" cy="24.0" r="1.50"/></g><g><title>line 4, off the trunk: 1 member, epoch 16</title><path d="M49.1 6.0V18.0H49.1" stroke-width="1.42"/><circle cx="49.1" cy="18.0" r="1.50"/></g><g><title>line 5, off the trunk: 1 member, epoch 17</title><path d="M52.0 6.0V12.0H52.0" stroke-width="1.42"/><circle cx="52.0" cy="12.0" r="1.50"/></g><g><title>trunk: 23 members, epochs 0 to 17</title><path d="M3.0 6.0H52.0" stroke-width="2.24"/><circle cx="52.0" cy="6.0" r="1.87"/></g></g></svg></a><small>20 runs · seed 4 drawn</small></td><td><b>4</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-5pct/7/" title="GroupV2 5%, seed 6: split at 4, 4 lines and 8 of 15 members off the trunk, 1 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV2 5%, seed 6"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 4</title><path d="M14.5 6.0V30.0H14.5" stroke-width="1.42"/><circle cx="14.5" cy="30.0" r="1.50"/></g><g><title>line 2, off the trunk: 2 members, epoch 7</title><path d="M23.2 6.0V24.0H23.2" stroke-width="1.51"/><circle cx="23.2" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 7</title><path d="M23.2 6.0V18.0H23.2" stroke-width="1.42"/><circle cx="23.2" cy="18.0" r="1.50"/></g><g><title>line 4, off the trunk: 1 member, epoch 8</title><path d="M26.0 6.0V12.0H26.0" stroke-width="1.42"/><circle cx="26.0" cy="12.0" r="1.50"/></g><g><title>trunk: 9 members, epochs 0 to 8</title><path d="M3.0 6.0H26.0" stroke-width="1.85"/><circle cx="26.0" cy="6.0" r="1.68"/></g></g></svg></a><small>20 runs · seed 6 drawn</small></td></tr>
+<tr class="v3"><td class="name"><span class="dot"></span>GroupV3</td><td><b>50</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-0pct/1/" title="GroupV3 0%, seed 0: 50 whole, 52 of 103 members off the trunk, 52 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12" width="150" height="12" role="img" aria-label="The tree of GroupV3 0%, seed 0"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="12"/><g class="tree head"><g><title>trunk: 51 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="2.75"/><circle cx="147.0" cy="6.0" r="2.12"/></g></g></svg></a><small>no fork in 3 of 3 runs · seed 0 drawn</small></td><td><b>25.5</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-0.5pct/4/" title="GroupV3 0.5%, seed 3: split at 27, 3 lines and 60 of 106 members off the trunk, 44 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 30" width="150" height="30" role="img" aria-label="The tree of GroupV3 0.5%, seed 3"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="30"/><g class="tree head"><g><title>line 1, off the trunk: 13 members, epochs 27 to 38</title><path d="M80.8 6.0V24.0H112.4" stroke-width="1.98"/><circle cx="112.4" cy="24.0" r="1.74"/></g><g><title>line 2, off the trunk: 1 member, epoch 48</title><path d="M141.2 6.0V18.0H141.2" stroke-width="1.42"/><circle cx="141.2" cy="18.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 49</title><path d="M144.1 6.0V12.0H144.1" stroke-width="1.42"/><circle cx="144.1" cy="12.0" r="1.50"/></g><g><title>trunk: 47 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="2.69"/><circle cx="147.0" cy="6.0" r="2.09"/></g></g></svg></a><small>20 runs · seed 3 drawn</small></td><td><b>13.5</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-1pct/3/" title="GroupV3 1%, seed 2: split at 14, 4 lines and 50 of 86 members off the trunk, 29 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV3 1%, seed 2"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 9 members, epochs 14 to 22</title><path d="M43.3 6.0V30.0H66.4" stroke-width="1.85"/><circle cx="66.4" cy="30.0" r="1.68"/></g><g><title>line 2, off the trunk: 5 members, epochs 18 to 22</title><path d="M54.8 6.0V24.0H66.4" stroke-width="1.68"/><circle cx="66.4" cy="24.0" r="1.59"/></g><g><title>line 3, off the trunk: 6 members, epochs 24 to 29</title><path d="M72.1 6.0V18.0H86.5" stroke-width="1.73"/><circle cx="86.5" cy="18.0" r="1.62"/></g><g><title>line 4, off the trunk: 1 member, epoch 39</title><path d="M115.3 6.0V12.0H115.3" stroke-width="1.42"/><circle cx="115.3" cy="12.0" r="1.50"/></g><g><title>trunk: 36 members, epochs 0 to 39</title><path d="M3.0 6.0H115.3" stroke-width="2.50"/><circle cx="115.3" cy="6.0" r="2.00"/></g></g></svg></a><small>20 runs · seed 2 drawn</small></td><td><b>10</b><a class="typical" href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-5pct/7/" title="GroupV3 5%, seed 6: split at 10, 4 lines and 25 of 39 members off the trunk, 19 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV3 5%, seed 6"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 10</title><path d="M31.8 6.0V30.0H31.8" stroke-width="1.42"/><circle cx="31.8" cy="30.0" r="1.50"/></g><g><title>line 2, off the trunk: 1 member, epoch 15</title><path d="M46.2 6.0V24.0H46.2" stroke-width="1.42"/><circle cx="46.2" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 16</title><path d="M49.1 6.0V18.0H49.1" stroke-width="1.42"/><circle cx="49.1" cy="18.0" r="1.50"/></g><g><title>line 4, off the trunk: 3 members, epoch 19</title><path d="M57.7 6.0V12.0H57.7" stroke-width="1.58"/><circle cx="57.7" cy="12.0" r="1.54"/></g><g><title>trunk: 14 members, epochs 0 to 19</title><path d="M3.0 6.0H57.7" stroke-width="2.01"/><circle cx="57.7" cy="6.0" r="1.76"/></g></g></svg></a><small>20 runs · seed 6 drawn</small></td></tr>
+</tbody>
+</table>
+<p class="since">Since the first commit of this test, <a href="https://github.com/logos-messaging/logos-chat/commit/66fefb994d3c0fc651773f41963f329199566f3f"><code>66fefb9</code></a> on 2026-11-20: <b>GroupV2</b> <span class="chip within">moved, within chance</span> <b>GroupV3</b> <span class="chip within">moved, within chance</span></p>
+<p class="caption">Large: the epochs before the first fork, the median of the rate's runs. Under it, the tree of the run nearest that median, by epoch from 0 to the goal's line: the top line is the trunk, and each line below left the line it drops from at that epoch. A tree opens its run's page. A run that never forks counts 50. The page tracks each group against its own past and does not rank the two: in the runs that went without a fork, a GroupV2 epoch joins 2.1 members and a GroupV3 epoch joins 1 member. Loss is the share of the frames sent to a member that it never receives.</p>
+</section>
+<section class="chart trend" id="commits">
+<h2>Over main's commits</h2>
+<p class="legend"><span><svg class="v2" width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><line class="series" x1="1" x2="21" y1="5" y2="5"/></svg>GroupV2</span><span><svg class="v3" width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><line class="series" x1="1" x2="21" y1="5" y2="5"/></svg>GroupV3</span><span><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><rect class="wash" x="1" y="1" width="20" height="8"/></svg>the middle half of the runs</span><span><svg class="trend" width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><line class="goal" x1="1" x2="21" y1="5" y2="5"/></svg>the goal, 50 epochs</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle class="any" cx="6" cy="6" r="4"/></svg>a commit found to change a run of the group</span></p>
+<div class="panels">
+<div class="panel">
+<p>0.5% loss</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" width="360" height="224" role="img" aria-label="Epochs before the first fork at 0.5% loss">
+<line class="grid" x1="30" x2="256" y1="190.0" y2="190.0"/>
+<text class="axis small" x="24" y="194.0" text-anchor="end">0</text>
+<line class="grid" x1="30" x2="256" y1="154.0" y2="154.0"/>
+<text class="axis small" x="24" y="158.0" text-anchor="end">10</text>
+<line class="grid" x1="30" x2="256" y1="118.0" y2="118.0"/>
+<text class="axis small" x="24" y="122.0" text-anchor="end">20</text>
+<line class="grid" x1="30" x2="256" y1="82.0" y2="82.0"/>
+<text class="axis small" x="24" y="86.0" text-anchor="end">30</text>
+<line class="grid" x1="30" x2="256" y1="46.0" y2="46.0"/>
+<text class="axis small" x="24" y="50.0" text-anchor="end">40</text>
+<line class="grid" x1="30" x2="256" y1="10.0" y2="10.0"/>
+<text class="axis small" x="24" y="14.0" text-anchor="end">50</text>
+<line class="goal" x1="30" x2="256" y1="10.0" y2="10.0"/>
+<text class="axis small" x="256.0" y="205" text-anchor="middle">#375</text>
+<text class="axis small" x="202.8" y="205" text-anchor="middle">#376</text>
+<text class="axis small" x="149.6" y="205" text-anchor="middle">#371</text>
+<text class="axis small" x="96.5" y="205" text-anchor="middle">#364</text>
+<text class="axis small" x="43.3" y="205" text-anchor="middle">#357</text>
+<g class="v2">
+<polygon class="band" points="30.0,139.6 43.3,139.6 56.6,139.6 69.9,139.6 83.2,139.6 96.5,139.6 109.8,139.6 123.1,139.6 136.4,139.6 149.6,139.6 162.9,139.6 176.2,139.6 189.5,139.6 202.8,139.6 216.1,139.6 229.4,139.6 242.7,139.6 256.0,139.6 256.0,172.0 242.7,172.0 229.4,172.0 216.1,172.0 202.8,172.0 189.5,172.0 176.2,172.0 162.9,172.0 149.6,172.0 136.4,172.0 123.1,172.0 109.8,172.0 96.5,172.0 83.2,172.0 69.9,172.0 56.6,172.0 43.3,172.0 30.0,172.0"/>
+<path class="series" d="M30.0 159.4 L43.3 159.4 L56.6 159.4 L69.9 159.4 L83.2 159.4 L96.5 159.4 L109.8 159.4 L123.1 159.4 L136.4 159.4 L149.6 159.4 L162.9 159.4 L176.2 159.4 L189.5 159.4 L202.8 159.4 L216.1 159.4 L229.4 159.4 L242.7 159.4 L256.0 159.4"/>
+<circle class="marker" cx="242.7" cy="159.4" r="4"/>
+</g>
+<g class="v3">
+<polygon class="band" points="30.0,88.3 43.3,88.3 56.6,88.3 69.9,66.7 83.2,66.7 96.5,66.7 109.8,66.7 123.1,66.7 136.4,66.7 149.6,66.7 162.9,66.7 176.2,66.7 189.5,66.7 202.8,66.7 216.1,66.7 229.4,66.7 242.7,63.1 256.0,63.1 256.0,143.2 242.7,143.2 229.4,123.4 216.1,123.4 202.8,123.4 189.5,123.4 176.2,123.4 162.9,123.4 149.6,123.4 136.4,123.4 123.1,123.4 109.8,123.4 96.5,123.4 83.2,123.4 69.9,123.4 56.6,125.2 43.3,125.2 30.0,125.2"/>
+<path class="series" d="M30.0 105.4 L43.3 105.4 L56.6 105.4 L69.9 98.2 L83.2 98.2 L96.5 98.2 L109.8 98.2 L123.1 98.2 L136.4 98.2 L149.6 98.2 L162.9 98.2 L176.2 98.2 L189.5 98.2 L202.8 98.2 L216.1 98.2 L229.4 98.2 L242.7 98.2 L256.0 98.2"/>
+<circle class="marker" cx="69.9" cy="98.2" r="4"/>
+<circle class="marker" cx="149.6" cy="98.2" r="4"/>
+<circle class="marker" cx="242.7" cy="98.2" r="4"/>
+</g>
+<g class="v3">
+<rect class="key" x="266.0" y="96.7" width="10" height="3" rx="1.5"/>
+<text class="label" x="280.0" y="102.2">GroupV3 25.5</text>
+</g>
+<g class="v2">
+<rect class="key" x="266.0" y="157.9" width="10" height="3" rx="1.5"/>
+<text class="label" x="280.0" y="163.4">GroupV2 8.5</text>
+</g>
+<g><title>main 66fefb9 · #355 · 2026-11-20 12:25 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="23.4" y="10" width="13.3" height="180"/></g>
+<g><title>main ce916b8 · #357 · 2026-11-21 01:44 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="36.6" y="10" width="13.3" height="180"/></g>
+<g><title>main 90c4128 · #359 · 2026-11-24 10:52 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="49.9" y="10" width="13.3" height="180"/></g>
+<g><title>main e1d76cf · #349 · 2026-11-24 15:57 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="63.2" y="10" width="13.3" height="180"/></g>
+<g><title>main 3ab70ec · #360 · 2026-11-24 17:29 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="76.5" y="10" width="13.3" height="180"/></g>
+<g><title>main 8b9cd8e · #364 · 2026-11-25 06:48 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="89.8" y="10" width="13.3" height="180"/></g>
+<g><title>main c7c0c1b · #370 · 2026-11-25 15:21 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="103.1" y="10" width="13.3" height="180"/></g>
+<g><title>main 92cfdde · #367 · 2026-11-26 06:33 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="116.4" y="10" width="13.3" height="180"/></g>
+<g><title>main 661ee71 · #369 · 2026-11-27 09:07 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="129.7" y="10" width="13.3" height="180"/></g>
+<g><title>main 1723c1d · #371 · 2026-11-27 15:04 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="143.0" y="10" width="13.3" height="180"/></g>
+<g><title>main 25f062a · #379 · 2026-11-27 20:38 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="156.3" y="10" width="13.3" height="180"/></g>
+<g><title>main df43053 · #381 · 2026-11-28 06:09 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="169.6" y="10" width="13.3" height="180"/></g>
+<g><title>main 9aa9eee · #389, #388 · 2026-12-02 21:47 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="182.9" y="10" width="13.3" height="180"/></g>
+<g><title>main e2eb965 · #376 · 2026-12-02 22:08 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="196.2" y="10" width="13.3" height="180"/></g>
+<g><title>main 2d83ba1 · #377 · 2026-12-02 22:31 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="209.5" y="10" width="13.3" height="180"/></g>
+<g><title>main 20dd810 · #391 · 2026-12-03 05:35 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="222.8" y="10" width="13.3" height="180"/></g>
+<g><title>main e4e9554 · #382, #383, #386, #387 · 2026-12-04 21:07 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="236.1" y="10" width="13.3" height="180"/></g>
+<g><title>main df2e5c3 · #375 · 2026-12-05 04:29 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="249.4" y="10" width="13.3" height="180"/></g>
+</svg>
+</div>
+<div class="panel">
+<p>1% loss</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" width="360" height="224" role="img" aria-label="Epochs before the first fork at 1% loss">
+<line class="grid" x1="30" x2="256" y1="190.0" y2="190.0"/>
+<text class="axis small" x="24" y="194.0" text-anchor="end">0</text>
+<line class="grid" x1="30" x2="256" y1="154.0" y2="154.0"/>
+<text class="axis small" x="24" y="158.0" text-anchor="end">10</text>
+<line class="grid" x1="30" x2="256" y1="118.0" y2="118.0"/>
+<text class="axis small" x="24" y="122.0" text-anchor="end">20</text>
+<line class="grid" x1="30" x2="256" y1="82.0" y2="82.0"/>
+<text class="axis small" x="24" y="86.0" text-anchor="end">30</text>
+<line class="grid" x1="30" x2="256" y1="46.0" y2="46.0"/>
+<text class="axis small" x="24" y="50.0" text-anchor="end">40</text>
+<line class="grid" x1="30" x2="256" y1="10.0" y2="10.0"/>
+<text class="axis small" x="24" y="14.0" text-anchor="end">50</text>
+<line class="goal" x1="30" x2="256" y1="10.0" y2="10.0"/>
+<text class="axis small" x="256.0" y="205" text-anchor="middle">#375</text>
+<text class="axis small" x="202.8" y="205" text-anchor="middle">#376</text>
+<text class="axis small" x="149.6" y="205" text-anchor="middle">#371</text>
+<text class="axis small" x="96.5" y="205" text-anchor="middle">#364</text>
+<text class="axis small" x="43.3" y="205" text-anchor="middle">#357</text>
+<g class="v2">
+<polygon class="band" points="30.0,150.4 43.3,150.4 56.6,150.4 69.9,150.4 83.2,150.4 96.5,150.4 109.8,150.4 123.1,150.4 136.4,150.4 149.6,150.4 162.9,150.4 176.2,150.4 189.5,150.4 202.8,150.4 216.1,150.4 229.4,150.4 242.7,155.8 256.0,155.8 256.0,172.0 242.7,172.0 229.4,172.0 216.1,172.0 202.8,172.0 189.5,172.0 176.2,172.0 162.9,172.0 149.6,172.0 136.4,172.0 123.1,172.0 109.8,172.0 96.5,172.0 83.2,172.0 69.9,172.0 56.6,172.0 43.3,172.0 30.0,172.0"/>
+<path class="series" d="M30.0 164.8 L43.3 164.8 L56.6 164.8 L69.9 164.8 L83.2 164.8 L96.5 164.8 L109.8 164.8 L123.1 164.8 L136.4 164.8 L149.6 164.8 L162.9 164.8 L176.2 164.8 L189.5 164.8 L202.8 164.8 L216.1 164.8 L229.4 164.8 L242.7 164.8 L256.0 164.8"/>
+<circle class="marker" cx="242.7" cy="164.8" r="4"/>
+</g>
+<g class="v3">
+<polygon class="band" points="30.0,116.2 43.3,116.2 56.6,116.2 69.9,127.9 83.2,127.9 96.5,127.9 109.8,127.9 123.1,127.9 136.4,127.9 149.6,127.9 162.9,127.9 176.2,127.9 189.5,127.9 202.8,127.9 216.1,127.9 229.4,127.9 242.7,109.9 256.0,109.9 256.0,147.7 242.7,147.7 229.4,157.6 216.1,157.6 202.8,157.6 189.5,157.6 176.2,157.6 162.9,157.6 149.6,157.6 136.4,157.6 123.1,157.6 109.8,157.6 96.5,157.6 83.2,157.6 69.9,157.6 56.6,152.2 43.3,152.2 30.0,152.2"/>
+<path class="series" d="M30.0 139.6 L43.3 139.6 L56.6 139.6 L69.9 145.0 L83.2 145.0 L96.5 145.0 L109.8 145.0 L123.1 145.0 L136.4 145.0 L149.6 145.0 L162.9 145.0 L176.2 145.0 L189.5 145.0 L202.8 145.0 L216.1 145.0 L229.4 145.0 L242.7 141.4 L256.0 141.4"/>
+<circle class="marker" cx="69.9" cy="145.0" r="4"/>
+<circle class="marker" cx="149.6" cy="145.0" r="4"/>
+<circle class="marker" cx="242.7" cy="141.4" r="4"/>
+</g>
+<g class="v3">
+<rect class="key" x="266.0" y="139.9" width="10" height="3" rx="1.5"/>
+<text class="label" x="280.0" y="145.4">GroupV3 13.5</text>
+</g>
+<g class="v2">
+<rect class="key" x="266.0" y="163.3" width="10" height="3" rx="1.5"/>
+<text class="label" x="280.0" y="168.8">GroupV2 7</text>
+</g>
+<g><title>main 66fefb9 · #355 · 2026-11-20 12:25 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="23.4" y="10" width="13.3" height="180"/></g>
+<g><title>main ce916b8 · #357 · 2026-11-21 01:44 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="36.6" y="10" width="13.3" height="180"/></g>
+<g><title>main 90c4128 · #359 · 2026-11-24 10:52 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="49.9" y="10" width="13.3" height="180"/></g>
+<g><title>main e1d76cf · #349 · 2026-11-24 15:57 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="63.2" y="10" width="13.3" height="180"/></g>
+<g><title>main 3ab70ec · #360 · 2026-11-24 17:29 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="76.5" y="10" width="13.3" height="180"/></g>
+<g><title>main 8b9cd8e · #364 · 2026-11-25 06:48 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="89.8" y="10" width="13.3" height="180"/></g>
+<g><title>main c7c0c1b · #370 · 2026-11-25 15:21 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="103.1" y="10" width="13.3" height="180"/></g>
+<g><title>main 92cfdde · #367 · 2026-11-26 06:33 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="116.4" y="10" width="13.3" height="180"/></g>
+<g><title>main 661ee71 · #369 · 2026-11-27 09:07 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="129.7" y="10" width="13.3" height="180"/></g>
+<g><title>main 1723c1d · #371 · 2026-11-27 15:04 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="143.0" y="10" width="13.3" height="180"/></g>
+<g><title>main 25f062a · #379 · 2026-11-27 20:38 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="156.3" y="10" width="13.3" height="180"/></g>
+<g><title>main df43053 · #381 · 2026-11-28 06:09 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="169.6" y="10" width="13.3" height="180"/></g>
+<g><title>main 9aa9eee · #389, #388 · 2026-12-02 21:47 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="182.9" y="10" width="13.3" height="180"/></g>
+<g><title>main e2eb965 · #376 · 2026-12-02 22:08 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="196.2" y="10" width="13.3" height="180"/></g>
+<g><title>main 2d83ba1 · #377 · 2026-12-02 22:31 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="209.5" y="10" width="13.3" height="180"/></g>
+<g><title>main 20dd810 · #391 · 2026-12-03 05:35 UTC
+GroupV2: median 7, the middle half 5 to 11, 20 runs
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="222.8" y="10" width="13.3" height="180"/></g>
+<g><title>main e4e9554 · #382, #383, #386, #387 · 2026-12-04 21:07 UTC
+GroupV2: median 7, the middle half 5 to 9.5, 20 runs
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="236.1" y="10" width="13.3" height="180"/></g>
+<g><title>main df2e5c3 · #375 · 2026-12-05 04:29 UTC
+GroupV2: median 7, the middle half 5 to 9.5, 20 runs
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="249.4" y="10" width="13.3" height="180"/></g>
+</svg>
+</div>
+<div class="panel">
+<p>5% loss</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" width="360" height="224" role="img" aria-label="Epochs before the first fork at 5% loss">
+<line class="grid" x1="30" x2="256" y1="190.0" y2="190.0"/>
+<text class="axis small" x="24" y="194.0" text-anchor="end">0</text>
+<line class="grid" x1="30" x2="256" y1="154.0" y2="154.0"/>
+<text class="axis small" x="24" y="158.0" text-anchor="end">10</text>
+<line class="grid" x1="30" x2="256" y1="118.0" y2="118.0"/>
+<text class="axis small" x="24" y="122.0" text-anchor="end">20</text>
+<line class="grid" x1="30" x2="256" y1="82.0" y2="82.0"/>
+<text class="axis small" x="24" y="86.0" text-anchor="end">30</text>
+<line class="grid" x1="30" x2="256" y1="46.0" y2="46.0"/>
+<text class="axis small" x="24" y="50.0" text-anchor="end">40</text>
+<line class="grid" x1="30" x2="256" y1="10.0" y2="10.0"/>
+<text class="axis small" x="24" y="14.0" text-anchor="end">50</text>
+<line class="goal" x1="30" x2="256" y1="10.0" y2="10.0"/>
+<text class="axis small" x="256.0" y="205" text-anchor="middle">#375</text>
+<text class="axis small" x="202.8" y="205" text-anchor="middle">#376</text>
+<text class="axis small" x="149.6" y="205" text-anchor="middle">#371</text>
+<text class="axis small" x="96.5" y="205" text-anchor="middle">#364</text>
+<text class="axis small" x="43.3" y="205" text-anchor="middle">#357</text>
+<g class="v2">
+<polygon class="band" points="30.0,172.0 43.3,172.0 56.6,172.0 69.9,172.0 83.2,172.0 96.5,172.0 109.8,172.0 123.1,172.0 136.4,172.0 149.6,172.0 162.9,172.0 176.2,172.0 189.5,172.0 202.8,172.0 216.1,172.0 229.4,172.0 242.7,172.0 256.0,172.0 256.0,175.6 242.7,175.6 229.4,175.6 216.1,175.6 202.8,175.6 189.5,175.6 176.2,175.6 162.9,175.6 149.6,175.6 136.4,175.6 123.1,175.6 109.8,175.6 96.5,175.6 83.2,175.6 69.9,175.6 56.6,175.6 43.3,175.6 30.0,175.6"/>
+<path class="series" d="M30.0 175.6 L43.3 175.6 L56.6 175.6 L69.9 175.6 L83.2 175.6 L96.5 175.6 L109.8 175.6 L123.1 175.6 L136.4 175.6 L149.6 175.6 L162.9 175.6 L176.2 175.6 L189.5 175.6 L202.8 175.6 L216.1 175.6 L229.4 175.6 L242.7 175.6 L256.0 175.6"/>
+<circle class="marker" cx="242.7" cy="175.6" r="4"/>
+</g>
+<g class="v3">
+<polygon class="band" points="30.0,143.2 43.3,143.2 56.6,143.2 69.9,145.9 83.2,145.9 96.5,145.9 109.8,145.9 123.1,145.9 136.4,145.9 149.6,145.9 162.9,145.9 176.2,145.9 189.5,145.9 202.8,145.9 216.1,145.9 229.4,145.9 242.7,143.2 256.0,143.2 256.0,165.7 242.7,165.7 229.4,165.7 216.1,165.7 202.8,165.7 189.5,165.7 176.2,165.7 162.9,165.7 149.6,165.7 136.4,165.7 123.1,165.7 109.8,165.7 96.5,165.7 83.2,165.7 69.9,165.7 56.6,164.8 43.3,164.8 30.0,164.8"/>
+<path class="series" d="M30.0 154.0 L43.3 154.0 L56.6 154.0 L69.9 159.4 L83.2 159.4 L96.5 159.4 L109.8 159.4 L123.1 159.4 L136.4 159.4 L149.6 159.4 L162.9 159.4 L176.2 159.4 L189.5 159.4 L202.8 159.4 L216.1 159.4 L229.4 159.4 L242.7 154.0 L256.0 154.0"/>
+<circle class="marker" cx="69.9" cy="159.4" r="4"/>
+<circle class="marker" cx="149.6" cy="159.4" r="4"/>
+<circle class="marker" cx="242.7" cy="154.0" r="4"/>
+</g>
+<g class="v3">
+<rect class="key" x="266.0" y="152.5" width="10" height="3" rx="1.5"/>
+<text class="label" x="280.0" y="158.0">GroupV3 10</text>
+</g>
+<g class="v2">
+<rect class="key" x="266.0" y="174.1" width="10" height="3" rx="1.5"/>
+<text class="label" x="280.0" y="179.6">GroupV2 4</text>
+</g>
+<g><title>main 66fefb9 · #355 · 2026-11-20 12:25 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="23.4" y="10" width="13.3" height="180"/></g>
+<g><title>main ce916b8 · #357 · 2026-11-21 01:44 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="36.6" y="10" width="13.3" height="180"/></g>
+<g><title>main 90c4128 · #359 · 2026-11-24 10:52 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="49.9" y="10" width="13.3" height="180"/></g>
+<g><title>main e1d76cf · #349 · 2026-11-24 15:57 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="63.2" y="10" width="13.3" height="180"/></g>
+<g><title>main 3ab70ec · #360 · 2026-11-24 17:29 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="76.5" y="10" width="13.3" height="180"/></g>
+<g><title>main 8b9cd8e · #364 · 2026-11-25 06:48 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="89.8" y="10" width="13.3" height="180"/></g>
+<g><title>main c7c0c1b · #370 · 2026-11-25 15:21 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="103.1" y="10" width="13.3" height="180"/></g>
+<g><title>main 92cfdde · #367 · 2026-11-26 06:33 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="116.4" y="10" width="13.3" height="180"/></g>
+<g><title>main 661ee71 · #369 · 2026-11-27 09:07 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="129.7" y="10" width="13.3" height="180"/></g>
+<g><title>main 1723c1d · #371 · 2026-11-27 15:04 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="143.0" y="10" width="13.3" height="180"/></g>
+<g><title>main 25f062a · #379 · 2026-11-27 20:38 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="156.3" y="10" width="13.3" height="180"/></g>
+<g><title>main df43053 · #381 · 2026-11-28 06:09 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="169.6" y="10" width="13.3" height="180"/></g>
+<g><title>main 9aa9eee · #389, #388 · 2026-12-02 21:47 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="182.9" y="10" width="13.3" height="180"/></g>
+<g><title>main e2eb965 · #376 · 2026-12-02 22:08 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="196.2" y="10" width="13.3" height="180"/></g>
+<g><title>main 2d83ba1 · #377 · 2026-12-02 22:31 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="209.5" y="10" width="13.3" height="180"/></g>
+<g><title>main 20dd810 · #391 · 2026-12-03 05:35 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="222.8" y="10" width="13.3" height="180"/></g>
+<g><title>main e4e9554 · #382, #383, #386, #387 · 2026-12-04 21:07 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="236.1" y="10" width="13.3" height="180"/></g>
+<g><title>main df2e5c3 · #375 · 2026-12-05 04:29 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="249.4" y="10" width="13.3" height="180"/></g>
+</svg>
+</div>
+</div>
+<p class="caption">Epochs before the first fork, the median of the rate's runs. A marker is on each commit found to change a run of the group, as What changed has it. Hover a commit for its numbers. At no loss no run of these commits forked.</p>
+<details>
+<summary>The numbers</summary>
+<div class="wide"><table class="rates">
+<thead><tr><th>commit</th><th class="n">GroupV2 0.5% loss</th><th class="n">GroupV2 1% loss</th><th class="n">GroupV2 5% loss</th><th class="n">GroupV3 0.5% loss</th><th class="n">GroupV3 1% loss</th><th class="n">GroupV3 5% loss</th></tr></thead>
+<tbody>
+<tr><td><code>df2e5c3</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">13.5</td><td class="n">10</td></tr>
+<tr><td><code>e4e9554</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">13.5</td><td class="n">10</td></tr>
+<tr><td><code>20dd810</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>2d83ba1</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>e2eb965</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>9aa9eee</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>df43053</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>25f062a</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>1723c1d</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>661ee71</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>92cfdde</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>c7c0c1b</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>8b9cd8e</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>3ab70ec</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>e1d76cf</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">12.5</td><td class="n">8.5</td></tr>
+<tr><td><code>90c4128</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">23.5</td><td class="n">14</td><td class="n">10</td></tr>
+<tr><td><code>ce916b8</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">23.5</td><td class="n">14</td><td class="n">10</td></tr>
+<tr><td><code>66fefb9</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">23.5</td><td class="n">14</td><td class="n">10</td></tr>
+</tbody>
+</table></div>
+</details>
+</section>
+<section id="changes">
+<h2>What changed</h2>
+<p class="caption">Each commit is compared with the commit before it, seed by seed, at the rates the newest commit ran: does the first fork come earlier, later or at the same epoch?</p>
+<div class="results"><span><span class="chip same">nothing moved</span></span><span>every seed with an outcome at both commits came out the same: the same ids, the same virtual time, the same forks</span><span><span class="chip within">moved, within chance</span></span><span>runs differ, with no lean to earlier or later beyond chance. A change can shift which frames every run loses and leave the forking as it was.</span><span><span class="chip earlier">▼ forks earlier</span> <span class="chip later">▲ forks later</span></span><span>most seeds moved one way, further than chance gives 1 time in 100</span></div>
+<div class="wide"><table class="changes">
+<thead><tr><th>Measured (UTC)</th><th>Commit</th><th>Pull request</th><th>GroupV2</th><th>GroupV3</th><th></th></tr></thead>
+<tbody>
+<tr class="quiet"><td class="when">2026-12-05 04:29</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/df2e5c3eb26fdf96ee2ab272591f1864be909bdc"><code>df2e5c3</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/375">#375</a> docs(client): drop stale GroupV3 removal caveat</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="moved"><td class="when">2026-12-04 21:07</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/e4e9554501fee10e02097107611196dca3a60f14"><code>e4e9554</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/382">#382</a> refactor: move send and commit code out of GV3, <a href="https://github.com/logos-messaging/logos-chat/pull/383">#383</a> !feat(group-v3): send external frames under a recovery convo id, <a href="https://github.com/logos-messaging/logos-chat/pull/386">#386</a> # feat(GV3): add sender to packet header, <a href="https://github.com/logos-messaging/logos-chat/pull/387">#387</a> feat(GV3): add SdsChannel</td><td><span class="chip within">moved, within chance</span><div class="rates"><span>0%</span><span>50 → 50</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="tied" x="0.0" y="0" width="70.0" height="8"/></svg>0 earlier · 3 tied · 0 later</span><span>0.5%</span><span>8.5 → 8.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="1.6" height="8"/><rect class="tied" x="3.6" y="0" width="59.2" height="8"/><rect class="later" x="64.8" y="0" width="5.2" height="8"/></svg>1 earlier · 17 tied · 2 later</span><span>1%</span><span>7 → 7</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="1.6" height="8"/><rect class="tied" x="3.6" y="0" width="66.4" height="8"/></svg>1 earlier · 19 tied · 0 later</span><span>5%</span><span>4 → 4</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="tied" x="0.0" y="0" width="70.0" height="8"/></svg>0 earlier · 20 tied · 0 later</span></div><a href="main/e4e9554501fee10e02097107611196dca3a60f14/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/change/">compare the runs before and after</a></td><td><span class="chip within">moved, within chance</span><div class="rates"><span>0%</span><span>50 → 50</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="tied" x="0.0" y="0" width="70.0" height="8"/></svg>0 earlier · 3 tied · 0 later</span><span>0.5%</span><span>25.5 → 25.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="37.6" height="8"/><rect class="tied" x="39.6" y="0" width="1.6" height="8"/><rect class="later" x="43.2" y="0" width="26.8" height="8"/></svg>11 earlier · 1 tied · 8 later</span><span>1%</span><span>12.5 → 13.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="16.0" height="8"/><rect class="tied" x="18.0" y="0" width="23.2" height="8"/><rect class="later" x="43.2" y="0" width="26.8" height="8"/></svg>5 earlier · 7 tied · 8 later</span><span>5%</span><span>8.5 → 10</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="8.8" height="8"/><rect class="tied" x="10.8" y="0" width="34.0" height="8"/><rect class="later" x="46.8" y="0" width="23.2" height="8"/></svg>3 earlier · 10 tied · 7 later</span></div><a href="main/e4e9554501fee10e02097107611196dca3a60f14/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/change/">compare the runs before and after</a></td><td><a href="main/e4e9554501fee10e02097107611196dca3a60f14/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-12-03 05:35</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/20dd810a9b5b5478e3dd65398d442374fd6a6622"><code>20dd810</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/391">#391</a> fix(sec): limit read permissions to file key vault</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/20dd810a9b5b5478e3dd65398d442374fd6a6622/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-12-02 22:31</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/2d83ba193995a231107c76fc7e2e8a2605947acb"><code>2d83ba1</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/377">#377</a> feat: add founding signers</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/2d83ba193995a231107c76fc7e2e8a2605947acb/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-12-02 22:08</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/e2eb96556b9429dd7844d44ede82bb06b994b9a7"><code>e2eb965</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/376">#376</a> feat: Add DirectV2</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/e2eb96556b9429dd7844d44ede82bb06b994b9a7/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-12-02 21:47</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/9aa9eee0ea41bbd262041700ebb4bb5aabe0e981"><code>9aa9eee</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/389">#389</a> fix: ignore RUSTSEC-2026-0620, <a href="https://github.com/logos-messaging/logos-chat/pull/388">#388</a> feat: bump delivery version</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/9aa9eee0ea41bbd262041700ebb4bb5aabe0e981/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-28 06:09</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/df4305353d540a3cd7bdd3f8a96ea9b08250802e"><code>df43053</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/381">#381</a> ci: cache cargo dependencies in the smoketest job</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/df4305353d540a3cd7bdd3f8a96ea9b08250802e/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-27 19:19</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/25f062ab564a81684315aabdde09dd80be50bc0d"><code>25f062a</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/379">#379</a> fix(auth): fetch the installations an invite goes to</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/25f062ab564a81684315aabdde09dd80be50bc0d/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
+<tr class="moved"><td class="when">2026-11-27 15:04</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/1723c1db93d6a1b915e4ada0c9b0358ed1c19cf1"><code>1723c1d</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/371">#371</a> fix(group-v3): base early finality on peers&#x27; epoch fingerprints</td><td><span class="chip same">nothing moved</span></td><td><span class="chip within">moved, within chance</span><div class="rates"><span>0.5%</span><span>25.5 → 25.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="tied" x="0.0" y="0" width="70.0" height="8"/></svg>0 earlier · 20 tied · 0 later</span><span>1%</span><span>12.5 → 12.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="tied" x="0.0" y="0" width="70.0" height="8"/></svg>0 earlier · 20 tied · 0 later</span><span>5%</span><span>8.5 → 8.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="tied" x="0.0" y="0" width="70.0" height="8"/></svg>0 earlier · 20 tied · 0 later</span></div><a href="main/1723c1db93d6a1b915e4ada0c9b0358ed1c19cf1/16c561465d2d6a34768da42f873b5d0ac9e94425/change/">compare the runs before and after</a></td><td><a href="main/1723c1db93d6a1b915e4ada0c9b0358ed1c19cf1/16c561465d2d6a34768da42f873b5d0ac9e94425/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-27 09:07</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/661ee71523b08ea6ed7ebcee08ce186731833fb8"><code>661ee71</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/369">#369</a> feat(group-v3): report sync changes to the app and fix fork edge cases</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/661ee71523b08ea6ed7ebcee08ce186731833fb8/16c561465d2d6a34768da42f873b5d0ac9e94425/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-26 06:33</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/92cfdde86bdb692f6e5e6e30f61f02ec71093260"><code>92cfdde</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/367">#367</a> feat: add debug events</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/92cfdde86bdb692f6e5e6e30f61f02ec71093260/16c561465d2d6a34768da42f873b5d0ac9e94425/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-25 15:21</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/c7c0c1ba50566ecbcbef12958ee9795bdb22db09"><code>c7c0c1b</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/370">#370</a> fix(group-v3): accept a Welcome after being removed from the group</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/c7c0c1ba50566ecbcbef12958ee9795bdb22db09/16c561465d2d6a34768da42f873b5d0ac9e94425/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-24 21:08</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/8b9cd8efa7f413be073c222b76746e7add669e17"><code>8b9cd8e</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/364">#364</a> chore: add logging to store query failures</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/8b9cd8efa7f413be073c222b76746e7add669e17/16c561465d2d6a34768da42f873b5d0ac9e94425/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-24 17:29</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/3ab70ec84dbfdd4df4ac848a6da838c7734c7e69"><code>3ab70ec</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/360">#360</a> feat(group-v3): report forks to the app and re-add through CLI</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/3ab70ec84dbfdd4df4ac848a6da838c7734c7e69/278bcec5814142be48f0f45307d3a89da16d8c8b/">its runs</a></td></tr>
+<tr class="moved"><td class="when">2026-11-24 15:57</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/e1d76cf8c62bae2c215ed0dcc3c8ac9e8107fd9e"><code>e1d76cf</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/349">#349</a> feat(core)!: report each GroupV3 member&#x27;s state in its debug data</td><td><span class="chip same">nothing moved</span></td><td><span class="chip within">moved, within chance</span><div class="rates"><span>0%</span><span>50 → 50</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="tied" x="0.0" y="0" width="70.0" height="8"/></svg>0 earlier · 20 tied · 0 later</span><span>0.5%</span><span>23.5 → 25.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="16.0" height="8"/><rect class="tied" x="18.0" y="0" width="23.2" height="8"/><rect class="later" x="43.2" y="0" width="26.8" height="8"/></svg>5 earlier · 7 tied · 8 later</span><span>1%</span><span>14 → 12.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="23.2" height="8"/><rect class="tied" x="25.2" y="0" width="34.0" height="8"/><rect class="later" x="61.2" y="0" width="8.8" height="8"/></svg>7 earlier · 10 tied · 3 later</span><span>5%</span><span>10 → 8.5</span><span class="tally"><svg width="72" height="8" viewBox="0 0 72 8" aria-hidden="true"><rect class="earlier" x="0.0" y="0" width="19.6" height="8"/><rect class="tied" x="21.6" y="0" width="34.0" height="8"/><rect class="later" x="57.6" y="0" width="12.4" height="8"/></svg>6 earlier · 10 tied · 4 later</span></div><a href="main/e1d76cf8c62bae2c215ed0dcc3c8ac9e8107fd9e/278bcec5814142be48f0f45307d3a89da16d8c8b/change/">compare the runs before and after</a></td><td><a href="main/e1d76cf8c62bae2c215ed0dcc3c8ac9e8107fd9e/278bcec5814142be48f0f45307d3a89da16d8c8b/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-24 10:52</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/90c41288a072c9f4f6632ffe9a91fff5db9d977a"><code>90c4128</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/359">#359</a> chore(deps): bump url to 2.5.9</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/90c41288a072c9f4f6632ffe9a91fff5db9d977a/278bcec5814142be48f0f45307d3a89da16d8c8b/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-20 16:40</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/ce916b886f0379968804b7e62b154c4d5348e4bf"><code>ce916b8</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/357">#357</a> feat(GV3): remove signers</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/ce916b886f0379968804b7e62b154c4d5348e4bf/278bcec5814142be48f0f45307d3a89da16d8c8b/">its runs</a></td></tr>
+<tr class="quiet"><td class="when">2026-11-20 12:25</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/66fefb994d3c0fc651773f41963f329199566f3f"><code>66fefb9</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/355">#355</a> feat(auth): cache generic over provider</td><td colspan="2">the first commit this test ran on</td><td><a href="main/66fefb994d3c0fc651773f41963f329199566f3f/a610fe1e69a8a2b168ce28bd7a6ce0cc1a403233/">its runs</a></td></tr>
+</tbody>
+</table></div>
+</section>
+<p class="caption">This test has run since 2026-11-20, at chat-sim <a href="https://github.com/logos-messaging/chat-sim/commit/a610fe1e69a8a2b168ce28bd7a6ce0cc1a403233"><code>a610fe1</code></a>. chat-sim itself changed 4 times since, and each time no seed's first fork moved. A change of chat-sim that moves a seed's first fork starts the page again from that run. The 31 points before ran another test: <a href="earlier/">the earlier points</a>.</p>
+<p class="caption"><a href="long/df2e5c3eb26fdf96ee2ab272591f1864be909bdc/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">The newest long run</a>, at main <code>df2e5c3</code> on 2026-12-06 02:42 UTC: the two <code>seat-50-post</code> scenarios and each scenario chat-sim holds to what is expected that main's points leave out, run at main's tip each Sunday. Nothing of it is drawn here.</p>
+<p class="muted">What the page shows: the guide's <a href="../guide/track/main/#the-graph-over-main">The graph over main</a>.</p>
+</body>
+</html>
