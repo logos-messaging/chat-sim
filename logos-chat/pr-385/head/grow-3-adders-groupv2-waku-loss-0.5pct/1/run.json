@@ -217,14 +217,14 @@
   },
   "load": {
     "start": [
-      2.46728515625,
-      0.7568359375,
-      0.26611328125
+      3.04931640625,
+      0.8759765625,
+      0.3037109375
     ],
     "end": [
-      2.4296875,
-      0.77783203125,
-      0.27587890625
+      3.04931640625,
+      0.8759765625,
+      0.3037109375
     ]
   },
   "nodes": [
@@ -244,8 +244,8 @@
           "arrived": 501,
           "dropped": {
             "cut": 0,
-            "loss": 2,
-            "welcome_loss": 1,
+            "loss": 3,
+            "welcome_loss": 0,
             "withheld": 0
           },
           "held": 1,
@@ -261,8 +261,7 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 2,
-        "welcome_loss": 1
+        "loss": 3
       }
     },
     {
@@ -657,7 +656,7 @@
       "account": "70656572",
       "app_id": "39653938316335326164",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 82
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 81
       },
       "installation": "cb0de6fa",
       "name": "peer13",
@@ -6546,5 +6545,5 @@
   },
   "rig": "one process",
   "virtual_s": 1041.209,
-  "wall_s": 1.679466508
+  "wall_s": 1.671995795
 }
