@@ -192,12 +192,12 @@ details .forks{margin:.5rem 0 1rem}
 <p class="lead">How many epochs a growing group of logos-chat clients lasts before it first forks. <b>The goal is 50.</b></p>
 <section id="now">
 <h2>Now</h2>
-<p class="facts">main <a href="https://github.com/logos-messaging/logos-chat/commit/7b3d2b51a76d671429e8a79711def61249abf95c"><code>7b3d2b5</code></a> · <a href="https://github.com/logos-messaging/logos-chat/pull/393">#393</a> refactor(storage): replace ConversationKind with the type&#x27;s own name, <a href="https://github.com/logos-messaging/logos-chat/pull/394">#394</a> feat(mls): add an OpenMLS storage provider per conversation · 2026-12-08 21:29 UTC · <a href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></p>
+<p class="facts">main <a href="https://github.com/logos-messaging/logos-chat/commit/da91f97d38a0df16f34ba83fdba470c9222dbcd6"><code>da91f97</code></a> · <a href="https://github.com/logos-messaging/logos-chat/pull/399">#399</a> refactor: simplify Direct initialization · 2026-12-11 16:08 UTC · <a href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></p>
 <table class="now">
 <thead><tr><th></th><th>no loss</th><th>0.5% loss</th><th>1% loss</th><th>5% loss</th></tr></thead>
 <tbody>
-<tr class="v2"><td class="name"><span class="dot"></span>GroupV2</td><td><b>50</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-0pct/1/" title="GroupV2 0%, seed 0: 50 whole"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12" width="150" height="12" role="img" aria-label="The tree of GroupV2 0%, seed 0"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="12"/><g class="tree head"><g><title>trunk: 103 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="3.40"/><circle cx="147.0" cy="6.0" r="2.45"/></g></g></svg></a><small>no fork in 3 of 3 runs · seed 0 drawn</small></td><td><b>8.5</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-0.5pct/4/" title="GroupV2 0.5%, seed 3: split at 9, 5 lines and 10 of 39 members off the trunk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="150" height="42" role="img" aria-label="The tree of GroupV2 0.5%, seed 3"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="42"/><g class="tree head"><g><title>line 1, off the trunk: 2 members, epochs 9 to 10</title><path d="M28.9 6.0V36.0H31.8" stroke-width="1.51"/><circle cx="31.8" cy="36.0" r="1.50"/></g><g><title>line 2, off the trunk: 4 members, epochs 15 to 16</title><path d="M46.2 6.0V30.0H49.1" stroke-width="1.63"/><circle cx="49.1" cy="30.0" r="1.57"/></g><g><title>line 4, off the trunk: 1 member, epoch 17</title><path d="M52.0 6.0V24.0H52.0" stroke-width="1.42"/><circle cx="52.0" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 18</title><path d="M54.8 6.0V18.0H54.8" stroke-width="1.42"/><circle cx="54.8" cy="18.0" r="1.50"/></g><g><title>line 5, off the trunk: 1 member, epoch 18</title><path d="M54.8 6.0V12.0H54.8" stroke-width="1.42"/><circle cx="54.8" cy="12.0" r="1.50"/></g><g><title>trunk: 30 members, epochs 0 to 19</title><path d="M3.0 6.0H57.7" stroke-width="2.39"/><circle cx="57.7" cy="6.0" r="1.94"/></g></g></svg></a><small>20 runs · seed 3 drawn</small></td><td><b>7</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-1pct/5/" title="GroupV2 1%, seed 4: split at 8, 5 lines and 12 of 32 members off the trunk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="150" height="42" role="img" aria-label="The tree of GroupV2 1%, seed 4"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="42"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 8</title><path d="M26.0 6.0V36.0H26.0" stroke-width="1.42"/><circle cx="26.0" cy="36.0" r="1.50"/></g><g><title>line 2, off the trunk: 5 members, epochs 9 to 11</title><path d="M28.9 6.0V30.0H34.7" stroke-width="1.68"/><circle cx="34.7" cy="30.0" r="1.59"/></g><g><title>line 3, off the trunk: 1 member, epoch 14</title><path d="M43.3 6.0V24.0H43.3" stroke-width="1.42"/><circle cx="43.3" cy="24.0" r="1.50"/></g><g><title>line 4, off the trunk: 1 member, epoch 16</title><path d="M49.1 6.0V18.0H49.1" stroke-width="1.42"/><circle cx="49.1" cy="18.0" r="1.50"/></g><g><title>line 5, off the trunk: 1 member, epoch 17</title><path d="M52.0 6.0V12.0H52.0" stroke-width="1.42"/><circle cx="52.0" cy="12.0" r="1.50"/></g><g><title>trunk: 23 members, epochs 0 to 17</title><path d="M3.0 6.0H52.0" stroke-width="2.24"/><circle cx="52.0" cy="6.0" r="1.87"/></g></g></svg></a><small>20 runs · seed 4 drawn</small></td><td><b>4</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-5pct/7/" title="GroupV2 5%, seed 6: split at 4, 4 lines and 8 of 15 members off the trunk, 1 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV2 5%, seed 6"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 4</title><path d="M14.5 6.0V30.0H14.5" stroke-width="1.42"/><circle cx="14.5" cy="30.0" r="1.50"/></g><g><title>line 2, off the trunk: 2 members, epoch 7</title><path d="M23.2 6.0V24.0H23.2" stroke-width="1.51"/><circle cx="23.2" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 7</title><path d="M23.2 6.0V18.0H23.2" stroke-width="1.42"/><circle cx="23.2" cy="18.0" r="1.50"/></g><g><title>line 4, off the trunk: 1 member, epoch 8</title><path d="M26.0 6.0V12.0H26.0" stroke-width="1.42"/><circle cx="26.0" cy="12.0" r="1.50"/></g><g><title>trunk: 9 members, epochs 0 to 8</title><path d="M3.0 6.0H26.0" stroke-width="1.85"/><circle cx="26.0" cy="6.0" r="1.68"/></g></g></svg></a><small>20 runs · seed 6 drawn</small></td></tr>
-<tr class="v3"><td class="name"><span class="dot"></span>GroupV3</td><td><b>50</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-0pct/1/" title="GroupV3 0%, seed 0: 50 whole, 52 of 103 members off the trunk, 52 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12" width="150" height="12" role="img" aria-label="The tree of GroupV3 0%, seed 0"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="12"/><g class="tree head"><g><title>trunk: 51 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="2.75"/><circle cx="147.0" cy="6.0" r="2.12"/></g></g></svg></a><small>no fork in 3 of 3 runs · seed 0 drawn</small></td><td><b>25.5</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-0.5pct/4/" title="GroupV3 0.5%, seed 3: split at 27, 3 lines and 60 of 106 members off the trunk, 44 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 30" width="150" height="30" role="img" aria-label="The tree of GroupV3 0.5%, seed 3"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="30"/><g class="tree head"><g><title>line 1, off the trunk: 13 members, epochs 27 to 38</title><path d="M80.8 6.0V24.0H112.4" stroke-width="1.98"/><circle cx="112.4" cy="24.0" r="1.74"/></g><g><title>line 2, off the trunk: 1 member, epoch 48</title><path d="M141.2 6.0V18.0H141.2" stroke-width="1.42"/><circle cx="141.2" cy="18.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 49</title><path d="M144.1 6.0V12.0H144.1" stroke-width="1.42"/><circle cx="144.1" cy="12.0" r="1.50"/></g><g><title>trunk: 47 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="2.69"/><circle cx="147.0" cy="6.0" r="2.09"/></g></g></svg></a><small>20 runs · seed 3 drawn</small></td><td><b>13.5</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-1pct/3/" title="GroupV3 1%, seed 2: split at 14, 4 lines and 50 of 86 members off the trunk, 29 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV3 1%, seed 2"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 9 members, epochs 14 to 22</title><path d="M43.3 6.0V30.0H66.4" stroke-width="1.85"/><circle cx="66.4" cy="30.0" r="1.68"/></g><g><title>line 2, off the trunk: 5 members, epochs 18 to 22</title><path d="M54.8 6.0V24.0H66.4" stroke-width="1.68"/><circle cx="66.4" cy="24.0" r="1.59"/></g><g><title>line 3, off the trunk: 6 members, epochs 24 to 29</title><path d="M72.1 6.0V18.0H86.5" stroke-width="1.73"/><circle cx="86.5" cy="18.0" r="1.62"/></g><g><title>line 4, off the trunk: 1 member, epoch 39</title><path d="M115.3 6.0V12.0H115.3" stroke-width="1.42"/><circle cx="115.3" cy="12.0" r="1.50"/></g><g><title>trunk: 36 members, epochs 0 to 39</title><path d="M3.0 6.0H115.3" stroke-width="2.50"/><circle cx="115.3" cy="6.0" r="2.00"/></g></g></svg></a><small>20 runs · seed 2 drawn</small></td><td><b>10</b><a class="typical" href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-5pct/7/" title="GroupV3 5%, seed 6: split at 10, 4 lines and 25 of 39 members off the trunk, 19 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV3 5%, seed 6"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 10</title><path d="M31.8 6.0V30.0H31.8" stroke-width="1.42"/><circle cx="31.8" cy="30.0" r="1.50"/></g><g><title>line 2, off the trunk: 1 member, epoch 15</title><path d="M46.2 6.0V24.0H46.2" stroke-width="1.42"/><circle cx="46.2" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 16</title><path d="M49.1 6.0V18.0H49.1" stroke-width="1.42"/><circle cx="49.1" cy="18.0" r="1.50"/></g><g><title>line 4, off the trunk: 3 members, epoch 19</title><path d="M57.7 6.0V12.0H57.7" stroke-width="1.58"/><circle cx="57.7" cy="12.0" r="1.54"/></g><g><title>trunk: 14 members, epochs 0 to 19</title><path d="M3.0 6.0H57.7" stroke-width="2.01"/><circle cx="57.7" cy="6.0" r="1.76"/></g></g></svg></a><small>20 runs · seed 6 drawn</small></td></tr>
+<tr class="v2"><td class="name"><span class="dot"></span>GroupV2</td><td><b>50</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-0pct/1/" title="GroupV2 0%, seed 0: 50 whole"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12" width="150" height="12" role="img" aria-label="The tree of GroupV2 0%, seed 0"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="12"/><g class="tree head"><g><title>trunk: 103 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="3.40"/><circle cx="147.0" cy="6.0" r="2.45"/></g></g></svg></a><small>no fork in 3 of 3 runs · seed 0 drawn</small></td><td><b>8.5</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-0.5pct/4/" title="GroupV2 0.5%, seed 3: split at 9, 5 lines and 10 of 39 members off the trunk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="150" height="42" role="img" aria-label="The tree of GroupV2 0.5%, seed 3"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="42"/><g class="tree head"><g><title>line 1, off the trunk: 2 members, epochs 9 to 10</title><path d="M28.9 6.0V36.0H31.8" stroke-width="1.51"/><circle cx="31.8" cy="36.0" r="1.50"/></g><g><title>line 2, off the trunk: 4 members, epochs 15 to 16</title><path d="M46.2 6.0V30.0H49.1" stroke-width="1.63"/><circle cx="49.1" cy="30.0" r="1.57"/></g><g><title>line 4, off the trunk: 1 member, epoch 17</title><path d="M52.0 6.0V24.0H52.0" stroke-width="1.42"/><circle cx="52.0" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 18</title><path d="M54.8 6.0V18.0H54.8" stroke-width="1.42"/><circle cx="54.8" cy="18.0" r="1.50"/></g><g><title>line 5, off the trunk: 1 member, epoch 18</title><path d="M54.8 6.0V12.0H54.8" stroke-width="1.42"/><circle cx="54.8" cy="12.0" r="1.50"/></g><g><title>trunk: 30 members, epochs 0 to 19</title><path d="M3.0 6.0H57.7" stroke-width="2.39"/><circle cx="57.7" cy="6.0" r="1.94"/></g></g></svg></a><small>20 runs · seed 3 drawn</small></td><td><b>7</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-1pct/5/" title="GroupV2 1%, seed 4: split at 8, 5 lines and 12 of 32 members off the trunk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 42" width="150" height="42" role="img" aria-label="The tree of GroupV2 1%, seed 4"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="42"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 8</title><path d="M26.0 6.0V36.0H26.0" stroke-width="1.42"/><circle cx="26.0" cy="36.0" r="1.50"/></g><g><title>line 2, off the trunk: 5 members, epochs 9 to 11</title><path d="M28.9 6.0V30.0H34.7" stroke-width="1.68"/><circle cx="34.7" cy="30.0" r="1.59"/></g><g><title>line 3, off the trunk: 1 member, epoch 14</title><path d="M43.3 6.0V24.0H43.3" stroke-width="1.42"/><circle cx="43.3" cy="24.0" r="1.50"/></g><g><title>line 4, off the trunk: 1 member, epoch 16</title><path d="M49.1 6.0V18.0H49.1" stroke-width="1.42"/><circle cx="49.1" cy="18.0" r="1.50"/></g><g><title>line 5, off the trunk: 1 member, epoch 17</title><path d="M52.0 6.0V12.0H52.0" stroke-width="1.42"/><circle cx="52.0" cy="12.0" r="1.50"/></g><g><title>trunk: 23 members, epochs 0 to 17</title><path d="M3.0 6.0H52.0" stroke-width="2.24"/><circle cx="52.0" cy="6.0" r="1.87"/></g></g></svg></a><small>20 runs · seed 4 drawn</small></td><td><b>4</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv2-waku-loss-5pct/7/" title="GroupV2 5%, seed 6: split at 4, 4 lines and 8 of 15 members off the trunk, 1 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV2 5%, seed 6"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 4</title><path d="M14.5 6.0V30.0H14.5" stroke-width="1.42"/><circle cx="14.5" cy="30.0" r="1.50"/></g><g><title>line 2, off the trunk: 2 members, epoch 7</title><path d="M23.2 6.0V24.0H23.2" stroke-width="1.51"/><circle cx="23.2" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 7</title><path d="M23.2 6.0V18.0H23.2" stroke-width="1.42"/><circle cx="23.2" cy="18.0" r="1.50"/></g><g><title>line 4, off the trunk: 1 member, epoch 8</title><path d="M26.0 6.0V12.0H26.0" stroke-width="1.42"/><circle cx="26.0" cy="12.0" r="1.50"/></g><g><title>trunk: 9 members, epochs 0 to 8</title><path d="M3.0 6.0H26.0" stroke-width="1.85"/><circle cx="26.0" cy="6.0" r="1.68"/></g></g></svg></a><small>20 runs · seed 6 drawn</small></td></tr>
+<tr class="v3"><td class="name"><span class="dot"></span>GroupV3</td><td><b>50</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-0pct/1/" title="GroupV3 0%, seed 0: 50 whole, 52 of 103 members off the trunk, 52 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 12" width="150" height="12" role="img" aria-label="The tree of GroupV3 0%, seed 0"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="12"/><g class="tree head"><g><title>trunk: 51 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="2.75"/><circle cx="147.0" cy="6.0" r="2.12"/></g></g></svg></a><small>no fork in 3 of 3 runs · seed 0 drawn</small></td><td><b>25.5</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-0.5pct/4/" title="GroupV3 0.5%, seed 3: split at 27, 3 lines and 60 of 106 members off the trunk, 44 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 30" width="150" height="30" role="img" aria-label="The tree of GroupV3 0.5%, seed 3"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="30"/><g class="tree head"><g><title>line 1, off the trunk: 13 members, epochs 27 to 38</title><path d="M80.8 6.0V24.0H112.4" stroke-width="1.98"/><circle cx="112.4" cy="24.0" r="1.74"/></g><g><title>line 2, off the trunk: 1 member, epoch 48</title><path d="M141.2 6.0V18.0H141.2" stroke-width="1.42"/><circle cx="141.2" cy="18.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 49</title><path d="M144.1 6.0V12.0H144.1" stroke-width="1.42"/><circle cx="144.1" cy="12.0" r="1.50"/></g><g><title>trunk: 47 members, epochs 0 to 50</title><path d="M3.0 6.0H147.0" stroke-width="2.69"/><circle cx="147.0" cy="6.0" r="2.09"/></g></g></svg></a><small>20 runs · seed 3 drawn</small></td><td><b>13.5</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-1pct/3/" title="GroupV3 1%, seed 2: split at 14, 4 lines and 50 of 86 members off the trunk, 29 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV3 1%, seed 2"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 9 members, epochs 14 to 22</title><path d="M43.3 6.0V30.0H66.4" stroke-width="1.85"/><circle cx="66.4" cy="30.0" r="1.68"/></g><g><title>line 2, off the trunk: 5 members, epochs 18 to 22</title><path d="M54.8 6.0V24.0H66.4" stroke-width="1.68"/><circle cx="66.4" cy="24.0" r="1.59"/></g><g><title>line 3, off the trunk: 6 members, epochs 24 to 29</title><path d="M72.1 6.0V18.0H86.5" stroke-width="1.73"/><circle cx="86.5" cy="18.0" r="1.62"/></g><g><title>line 4, off the trunk: 1 member, epoch 39</title><path d="M115.3 6.0V12.0H115.3" stroke-width="1.42"/><circle cx="115.3" cy="12.0" r="1.50"/></g><g><title>trunk: 36 members, epochs 0 to 39</title><path d="M3.0 6.0H115.3" stroke-width="2.50"/><circle cx="115.3" cy="6.0" r="2.00"/></g></g></svg></a><small>20 runs · seed 2 drawn</small></td><td><b>10</b><a class="typical" href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/grow-3-adders-groupv3-waku-loss-5pct/7/" title="GroupV3 5%, seed 6: split at 10, 4 lines and 25 of 39 members off the trunk, 19 of them never joined"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" width="150" height="36" role="img" aria-label="The tree of GroupV3 5%, seed 6"><line class="epoch" x1="147.0" x2="147.0" y1="0" y2="36"/><g class="tree head"><g><title>line 1, off the trunk: 1 member, epoch 10</title><path d="M31.8 6.0V30.0H31.8" stroke-width="1.42"/><circle cx="31.8" cy="30.0" r="1.50"/></g><g><title>line 2, off the trunk: 1 member, epoch 15</title><path d="M46.2 6.0V24.0H46.2" stroke-width="1.42"/><circle cx="46.2" cy="24.0" r="1.50"/></g><g><title>line 3, off the trunk: 1 member, epoch 16</title><path d="M49.1 6.0V18.0H49.1" stroke-width="1.42"/><circle cx="49.1" cy="18.0" r="1.50"/></g><g><title>line 4, off the trunk: 3 members, epoch 19</title><path d="M57.7 6.0V12.0H57.7" stroke-width="1.58"/><circle cx="57.7" cy="12.0" r="1.54"/></g><g><title>trunk: 14 members, epochs 0 to 19</title><path d="M3.0 6.0H57.7" stroke-width="2.01"/><circle cx="57.7" cy="6.0" r="1.76"/></g></g></svg></a><small>20 runs · seed 6 drawn</small></td></tr>
 </tbody>
 </table>
 <p class="since">Since the first commit of this test, <a href="https://github.com/logos-messaging/logos-chat/commit/66fefb994d3c0fc651773f41963f329199566f3f"><code>66fefb9</code></a> on 2026-11-20: <b>GroupV2</b> <span class="chip within">moved, within chance</span> <b>GroupV3</b> <span class="chip within">moved, within chance</span></p>
@@ -223,23 +223,22 @@ details .forks{margin:.5rem 0 1rem}
 <line class="grid" x1="30" x2="256" y1="10.0" y2="10.0"/>
 <text class="axis small" x="24" y="14.0" text-anchor="end">50</text>
 <line class="goal" x1="30" x2="256" y1="10.0" y2="10.0"/>
-<text class="axis small" x="256.0" y="205" text-anchor="middle">#393 +1</text>
-<text class="axis small" x="210.8" y="205" text-anchor="middle">#382 +3</text>
-<text class="axis small" x="165.6" y="205" text-anchor="middle">#389 +1</text>
-<text class="axis small" x="120.4" y="205" text-anchor="middle">#369</text>
-<text class="axis small" x="75.2" y="205" text-anchor="middle">#360</text>
-<text class="axis small" x="30.0" y="205" text-anchor="middle">#355</text>
+<text class="axis small" x="256.0" y="205" text-anchor="middle">#399</text>
+<text class="axis small" x="202.2" y="205" text-anchor="middle">#382 +3</text>
+<text class="axis small" x="148.4" y="205" text-anchor="middle">#381</text>
+<text class="axis small" x="94.6" y="205" text-anchor="middle">#370</text>
+<text class="axis small" x="40.8" y="205" text-anchor="middle">#357</text>
 <g class="v2">
-<polygon class="band" points="30.0,139.6 41.3,139.6 52.6,139.6 63.9,139.6 75.2,139.6 86.5,139.6 97.8,139.6 109.1,139.6 120.4,139.6 131.7,139.6 143.0,139.6 154.3,139.6 165.6,139.6 176.9,139.6 188.2,139.6 199.5,139.6 210.8,139.6 222.1,139.6 233.4,139.6 244.7,139.6 256.0,139.6 256.0,172.0 244.7,172.0 233.4,172.0 222.1,172.0 210.8,172.0 199.5,172.0 188.2,172.0 176.9,172.0 165.6,172.0 154.3,172.0 143.0,172.0 131.7,172.0 120.4,172.0 109.1,172.0 97.8,172.0 86.5,172.0 75.2,172.0 63.9,172.0 52.6,172.0 41.3,172.0 30.0,172.0"/>
-<path class="series" d="M30.0 159.4 L41.3 159.4 L52.6 159.4 L63.9 159.4 L75.2 159.4 L86.5 159.4 L97.8 159.4 L109.1 159.4 L120.4 159.4 L131.7 159.4 L143.0 159.4 L154.3 159.4 L165.6 159.4 L176.9 159.4 L188.2 159.4 L199.5 159.4 L210.8 159.4 L222.1 159.4 L233.4 159.4 L244.7 159.4 L256.0 159.4"/>
-<circle class="marker" cx="210.8" cy="159.4" r="4"/>
+<polygon class="band" points="30.0,139.6 40.8,139.6 51.5,139.6 62.3,139.6 73.0,139.6 83.8,139.6 94.6,139.6 105.3,139.6 116.1,139.6 126.9,139.6 137.6,139.6 148.4,139.6 159.1,139.6 169.9,139.6 180.7,139.6 191.4,139.6 202.2,139.6 213.0,139.6 223.7,139.6 234.5,139.6 245.2,139.6 256.0,139.6 256.0,172.0 245.2,172.0 234.5,172.0 223.7,172.0 213.0,172.0 202.2,172.0 191.4,172.0 180.7,172.0 169.9,172.0 159.1,172.0 148.4,172.0 137.6,172.0 126.9,172.0 116.1,172.0 105.3,172.0 94.6,172.0 83.8,172.0 73.0,172.0 62.3,172.0 51.5,172.0 40.8,172.0 30.0,172.0"/>
+<path class="series" d="M30.0 159.4 L40.8 159.4 L51.5 159.4 L62.3 159.4 L73.0 159.4 L83.8 159.4 L94.6 159.4 L105.3 159.4 L116.1 159.4 L126.9 159.4 L137.6 159.4 L148.4 159.4 L159.1 159.4 L169.9 159.4 L180.7 159.4 L191.4 159.4 L202.2 159.4 L213.0 159.4 L223.7 159.4 L234.5 159.4 L245.2 159.4 L256.0 159.4"/>
+<circle class="marker" cx="202.2" cy="159.4" r="4"/>
 </g>
 <g class="v3">
-<polygon class="band" points="30.0,88.3 41.3,88.3 52.6,88.3 63.9,66.7 75.2,66.7 86.5,66.7 97.8,66.7 109.1,66.7 120.4,66.7 131.7,66.7 143.0,66.7 154.3,66.7 165.6,66.7 176.9,66.7 188.2,66.7 199.5,66.7 210.8,63.1 222.1,63.1 233.4,63.1 244.7,63.1 256.0,63.1 256.0,143.2 244.7,143.2 233.4,143.2 222.1,143.2 210.8,143.2 199.5,123.4 188.2,123.4 176.9,123.4 165.6,123.4 154.3,123.4 143.0,123.4 131.7,123.4 120.4,123.4 109.1,123.4 97.8,123.4 86.5,123.4 75.2,123.4 63.9,123.4 52.6,125.2 41.3,125.2 30.0,125.2"/>
-<path class="series" d="M30.0 105.4 L41.3 105.4 L52.6 105.4 L63.9 98.2 L75.2 98.2 L86.5 98.2 L97.8 98.2 L109.1 98.2 L120.4 98.2 L131.7 98.2 L143.0 98.2 L154.3 98.2 L165.6 98.2 L176.9 98.2 L188.2 98.2 L199.5 98.2 L210.8 98.2 L222.1 98.2 L233.4 98.2 L244.7 98.2 L256.0 98.2"/>
-<circle class="marker" cx="63.9" cy="98.2" r="4"/>
-<circle class="marker" cx="131.7" cy="98.2" r="4"/>
-<circle class="marker" cx="210.8" cy="98.2" r="4"/>
+<polygon class="band" points="30.0,88.3 40.8,88.3 51.5,88.3 62.3,66.7 73.0,66.7 83.8,66.7 94.6,66.7 105.3,66.7 116.1,66.7 126.9,66.7 137.6,66.7 148.4,66.7 159.1,66.7 169.9,66.7 180.7,66.7 191.4,66.7 202.2,63.1 213.0,63.1 223.7,63.1 234.5,63.1 245.2,63.1 256.0,63.1 256.0,143.2 245.2,143.2 234.5,143.2 223.7,143.2 213.0,143.2 202.2,143.2 191.4,123.4 180.7,123.4 169.9,123.4 159.1,123.4 148.4,123.4 137.6,123.4 126.9,123.4 116.1,123.4 105.3,123.4 94.6,123.4 83.8,123.4 73.0,123.4 62.3,123.4 51.5,125.2 40.8,125.2 30.0,125.2"/>
+<path class="series" d="M30.0 105.4 L40.8 105.4 L51.5 105.4 L62.3 98.2 L73.0 98.2 L83.8 98.2 L94.6 98.2 L105.3 98.2 L116.1 98.2 L126.9 98.2 L137.6 98.2 L148.4 98.2 L159.1 98.2 L169.9 98.2 L180.7 98.2 L191.4 98.2 L202.2 98.2 L213.0 98.2 L223.7 98.2 L234.5 98.2 L245.2 98.2 L256.0 98.2"/>
+<circle class="marker" cx="62.3" cy="98.2" r="4"/>
+<circle class="marker" cx="126.9" cy="98.2" r="4"/>
+<circle class="marker" cx="202.2" cy="98.2" r="4"/>
 </g>
 <g class="v3">
 <rect class="key" x="266.0" y="96.7" width="10" height="3" rx="1.5"/>
@@ -251,67 +250,70 @@ details .forks{margin:.5rem 0 1rem}
 </g>
 <g><title>main 66fefb9 · #355 · 2026-11-20 12:25 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="24.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="24.6" y="10" width="10.8" height="180"/></g>
 <g><title>main ce916b8 · #357 · 2026-11-21 01:44 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="35.6" y="10" width="11.3" height="180"/></g>
+GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="35.4" y="10" width="10.8" height="180"/></g>
 <g><title>main 90c4128 · #359 · 2026-11-24 10:52 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="47.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 23.5, the middle half 18 to 28.25, 20 runs</title><rect class="hit" x="46.1" y="10" width="10.8" height="180"/></g>
 <g><title>main e1d76cf · #349 · 2026-11-24 15:57 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="58.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="56.9" y="10" width="10.8" height="180"/></g>
 <g><title>main 3ab70ec · #360 · 2026-11-24 17:29 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="69.6" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="67.7" y="10" width="10.8" height="180"/></g>
 <g><title>main 8b9cd8e · #364 · 2026-11-25 06:48 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="80.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="78.4" y="10" width="10.8" height="180"/></g>
 <g><title>main c7c0c1b · #370 · 2026-11-25 15:21 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="92.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="89.2" y="10" width="10.8" height="180"/></g>
 <g><title>main 92cfdde · #367 · 2026-11-26 06:33 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="103.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="100.0" y="10" width="10.8" height="180"/></g>
 <g><title>main 661ee71 · #369 · 2026-11-27 09:07 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="114.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="110.7" y="10" width="10.8" height="180"/></g>
 <g><title>main 1723c1d · #371 · 2026-11-27 15:04 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="126.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="121.5" y="10" width="10.8" height="180"/></g>
 <g><title>main 25f062a · #379 · 2026-11-27 20:38 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="137.3" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="132.2" y="10" width="10.8" height="180"/></g>
 <g><title>main df43053 · #381 · 2026-11-28 06:09 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="148.7" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="143.0" y="10" width="10.8" height="180"/></g>
 <g><title>main 9aa9eee · #389, #388 · 2026-12-02 21:47 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="159.9" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="153.8" y="10" width="10.8" height="180"/></g>
 <g><title>main e2eb965 · #376 · 2026-12-02 22:08 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="171.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="164.5" y="10" width="10.8" height="180"/></g>
 <g><title>main 2d83ba1 · #377 · 2026-12-02 22:31 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="182.5" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="175.3" y="10" width="10.8" height="180"/></g>
 <g><title>main 20dd810 · #391 · 2026-12-03 05:35 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="193.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 18.5 to 34.25, 20 runs</title><rect class="hit" x="186.0" y="10" width="10.8" height="180"/></g>
 <g><title>main e4e9554 · #382, #383, #386, #387 · 2026-12-04 21:07 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="205.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="196.8" y="10" width="10.8" height="180"/></g>
 <g><title>main df2e5c3 · #375 · 2026-12-05 04:29 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="216.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="207.6" y="10" width="10.8" height="180"/></g>
 <g><title>main 2ebbde5 · #396 · 2026-12-07 21:09 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="227.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="218.3" y="10" width="10.8" height="180"/></g>
 <g><title>main 65726aa · #392 · 2026-12-07 21:40 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="239.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="229.1" y="10" width="10.8" height="180"/></g>
 <g><title>main 7b3d2b5 · #393, #394 · 2026-12-08 21:29 UTC
 GroupV2: median 8.5, the middle half 5 to 14, 20 runs
-GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="250.3" y="10" width="11.3" height="180"/></g>
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="239.9" y="10" width="10.8" height="180"/></g>
+<g><title>main da91f97 · #399 · 2026-12-11 16:08 UTC
+GroupV2: median 8.5, the middle half 5 to 14, 20 runs
+GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="hit" x="250.6" y="10" width="10.8" height="180"/></g>
 </svg>
 </div>
 <div class="panel">
@@ -330,23 +332,22 @@ GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="h
 <line class="grid" x1="30" x2="256" y1="10.0" y2="10.0"/>
 <text class="axis small" x="24" y="14.0" text-anchor="end">50</text>
 <line class="goal" x1="30" x2="256" y1="10.0" y2="10.0"/>
-<text class="axis small" x="256.0" y="205" text-anchor="middle">#393 +1</text>
-<text class="axis small" x="210.8" y="205" text-anchor="middle">#382 +3</text>
-<text class="axis small" x="165.6" y="205" text-anchor="middle">#389 +1</text>
-<text class="axis small" x="120.4" y="205" text-anchor="middle">#369</text>
-<text class="axis small" x="75.2" y="205" text-anchor="middle">#360</text>
-<text class="axis small" x="30.0" y="205" text-anchor="middle">#355</text>
+<text class="axis small" x="256.0" y="205" text-anchor="middle">#399</text>
+<text class="axis small" x="202.2" y="205" text-anchor="middle">#382 +3</text>
+<text class="axis small" x="148.4" y="205" text-anchor="middle">#381</text>
+<text class="axis small" x="94.6" y="205" text-anchor="middle">#370</text>
+<text class="axis small" x="40.8" y="205" text-anchor="middle">#357</text>
 <g class="v2">
-<polygon class="band" points="30.0,150.4 41.3,150.4 52.6,150.4 63.9,150.4 75.2,150.4 86.5,150.4 97.8,150.4 109.1,150.4 120.4,150.4 131.7,150.4 143.0,150.4 154.3,150.4 165.6,150.4 176.9,150.4 188.2,150.4 199.5,150.4 210.8,155.8 222.1,155.8 233.4,155.8 244.7,155.8 256.0,155.8 256.0,172.0 244.7,172.0 233.4,172.0 222.1,172.0 210.8,172.0 199.5,172.0 188.2,172.0 176.9,172.0 165.6,172.0 154.3,172.0 143.0,172.0 131.7,172.0 120.4,172.0 109.1,172.0 97.8,172.0 86.5,172.0 75.2,172.0 63.9,172.0 52.6,172.0 41.3,172.0 30.0,172.0"/>
-<path class="series" d="M30.0 164.8 L41.3 164.8 L52.6 164.8 L63.9 164.8 L75.2 164.8 L86.5 164.8 L97.8 164.8 L109.1 164.8 L120.4 164.8 L131.7 164.8 L143.0 164.8 L154.3 164.8 L165.6 164.8 L176.9 164.8 L188.2 164.8 L199.5 164.8 L210.8 164.8 L222.1 164.8 L233.4 164.8 L244.7 164.8 L256.0 164.8"/>
-<circle class="marker" cx="210.8" cy="164.8" r="4"/>
+<polygon class="band" points="30.0,150.4 40.8,150.4 51.5,150.4 62.3,150.4 73.0,150.4 83.8,150.4 94.6,150.4 105.3,150.4 116.1,150.4 126.9,150.4 137.6,150.4 148.4,150.4 159.1,150.4 169.9,150.4 180.7,150.4 191.4,150.4 202.2,155.8 213.0,155.8 223.7,155.8 234.5,155.8 245.2,155.8 256.0,155.8 256.0,172.0 245.2,172.0 234.5,172.0 223.7,172.0 213.0,172.0 202.2,172.0 191.4,172.0 180.7,172.0 169.9,172.0 159.1,172.0 148.4,172.0 137.6,172.0 126.9,172.0 116.1,172.0 105.3,172.0 94.6,172.0 83.8,172.0 73.0,172.0 62.3,172.0 51.5,172.0 40.8,172.0 30.0,172.0"/>
+<path class="series" d="M30.0 164.8 L40.8 164.8 L51.5 164.8 L62.3 164.8 L73.0 164.8 L83.8 164.8 L94.6 164.8 L105.3 164.8 L116.1 164.8 L126.9 164.8 L137.6 164.8 L148.4 164.8 L159.1 164.8 L169.9 164.8 L180.7 164.8 L191.4 164.8 L202.2 164.8 L213.0 164.8 L223.7 164.8 L234.5 164.8 L245.2 164.8 L256.0 164.8"/>
+<circle class="marker" cx="202.2" cy="164.8" r="4"/>
 </g>
 <g class="v3">
-<polygon class="band" points="30.0,116.2 41.3,116.2 52.6,116.2 63.9,127.9 75.2,127.9 86.5,127.9 97.8,127.9 109.1,127.9 120.4,127.9 131.7,127.9 143.0,127.9 154.3,127.9 165.6,127.9 176.9,127.9 188.2,127.9 199.5,127.9 210.8,109.9 222.1,109.9 233.4,109.9 244.7,109.9 256.0,109.9 256.0,147.7 244.7,147.7 233.4,147.7 222.1,147.7 210.8,147.7 199.5,157.6 188.2,157.6 176.9,157.6 165.6,157.6 154.3,157.6 143.0,157.6 131.7,157.6 120.4,157.6 109.1,157.6 97.8,157.6 86.5,157.6 75.2,157.6 63.9,157.6 52.6,152.2 41.3,152.2 30.0,152.2"/>
-<path class="series" d="M30.0 139.6 L41.3 139.6 L52.6 139.6 L63.9 145.0 L75.2 145.0 L86.5 145.0 L97.8 145.0 L109.1 145.0 L120.4 145.0 L131.7 145.0 L143.0 145.0 L154.3 145.0 L165.6 145.0 L176.9 145.0 L188.2 145.0 L199.5 145.0 L210.8 141.4 L222.1 141.4 L233.4 141.4 L244.7 141.4 L256.0 141.4"/>
-<circle class="marker" cx="63.9" cy="145.0" r="4"/>
-<circle class="marker" cx="131.7" cy="145.0" r="4"/>
-<circle class="marker" cx="210.8" cy="141.4" r="4"/>
+<polygon class="band" points="30.0,116.2 40.8,116.2 51.5,116.2 62.3,127.9 73.0,127.9 83.8,127.9 94.6,127.9 105.3,127.9 116.1,127.9 126.9,127.9 137.6,127.9 148.4,127.9 159.1,127.9 169.9,127.9 180.7,127.9 191.4,127.9 202.2,109.9 213.0,109.9 223.7,109.9 234.5,109.9 245.2,109.9 256.0,109.9 256.0,147.7 245.2,147.7 234.5,147.7 223.7,147.7 213.0,147.7 202.2,147.7 191.4,157.6 180.7,157.6 169.9,157.6 159.1,157.6 148.4,157.6 137.6,157.6 126.9,157.6 116.1,157.6 105.3,157.6 94.6,157.6 83.8,157.6 73.0,157.6 62.3,157.6 51.5,152.2 40.8,152.2 30.0,152.2"/>
+<path class="series" d="M30.0 139.6 L40.8 139.6 L51.5 139.6 L62.3 145.0 L73.0 145.0 L83.8 145.0 L94.6 145.0 L105.3 145.0 L116.1 145.0 L126.9 145.0 L137.6 145.0 L148.4 145.0 L159.1 145.0 L169.9 145.0 L180.7 145.0 L191.4 145.0 L202.2 141.4 L213.0 141.4 L223.7 141.4 L234.5 141.4 L245.2 141.4 L256.0 141.4"/>
+<circle class="marker" cx="62.3" cy="145.0" r="4"/>
+<circle class="marker" cx="126.9" cy="145.0" r="4"/>
+<circle class="marker" cx="202.2" cy="141.4" r="4"/>
 </g>
 <g class="v3">
 <rect class="key" x="266.0" y="139.9" width="10" height="3" rx="1.5"/>
@@ -358,67 +359,70 @@ GroupV3: median 25.5, the middle half 13 to 35.25, 20 runs</title><rect class="h
 </g>
 <g><title>main 66fefb9 · #355 · 2026-11-20 12:25 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="24.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="24.6" y="10" width="10.8" height="180"/></g>
 <g><title>main ce916b8 · #357 · 2026-11-21 01:44 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="35.6" y="10" width="11.3" height="180"/></g>
+GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="35.4" y="10" width="10.8" height="180"/></g>
 <g><title>main 90c4128 · #359 · 2026-11-24 10:52 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="47.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 14, the middle half 10.5 to 20.5, 20 runs</title><rect class="hit" x="46.1" y="10" width="10.8" height="180"/></g>
 <g><title>main e1d76cf · #349 · 2026-11-24 15:57 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="58.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="56.9" y="10" width="10.8" height="180"/></g>
 <g><title>main 3ab70ec · #360 · 2026-11-24 17:29 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="69.6" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="67.7" y="10" width="10.8" height="180"/></g>
 <g><title>main 8b9cd8e · #364 · 2026-11-25 06:48 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="80.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="78.4" y="10" width="10.8" height="180"/></g>
 <g><title>main c7c0c1b · #370 · 2026-11-25 15:21 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="92.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="89.2" y="10" width="10.8" height="180"/></g>
 <g><title>main 92cfdde · #367 · 2026-11-26 06:33 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="103.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="100.0" y="10" width="10.8" height="180"/></g>
 <g><title>main 661ee71 · #369 · 2026-11-27 09:07 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="114.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="110.7" y="10" width="10.8" height="180"/></g>
 <g><title>main 1723c1d · #371 · 2026-11-27 15:04 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="126.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="121.5" y="10" width="10.8" height="180"/></g>
 <g><title>main 25f062a · #379 · 2026-11-27 20:38 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="137.3" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="132.2" y="10" width="10.8" height="180"/></g>
 <g><title>main df43053 · #381 · 2026-11-28 06:09 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="148.7" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="143.0" y="10" width="10.8" height="180"/></g>
 <g><title>main 9aa9eee · #389, #388 · 2026-12-02 21:47 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="159.9" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="153.8" y="10" width="10.8" height="180"/></g>
 <g><title>main e2eb965 · #376 · 2026-12-02 22:08 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="171.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="164.5" y="10" width="10.8" height="180"/></g>
 <g><title>main 2d83ba1 · #377 · 2026-12-02 22:31 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="182.5" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="175.3" y="10" width="10.8" height="180"/></g>
 <g><title>main 20dd810 · #391 · 2026-12-03 05:35 UTC
 GroupV2: median 7, the middle half 5 to 11, 20 runs
-GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="193.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 12.5, the middle half 9 to 17.25, 20 runs</title><rect class="hit" x="186.0" y="10" width="10.8" height="180"/></g>
 <g><title>main e4e9554 · #382, #383, #386, #387 · 2026-12-04 21:07 UTC
 GroupV2: median 7, the middle half 5 to 9.5, 20 runs
-GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="205.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="196.8" y="10" width="10.8" height="180"/></g>
 <g><title>main df2e5c3 · #375 · 2026-12-05 04:29 UTC
 GroupV2: median 7, the middle half 5 to 9.5, 20 runs
-GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="216.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="207.6" y="10" width="10.8" height="180"/></g>
 <g><title>main 2ebbde5 · #396 · 2026-12-07 21:09 UTC
 GroupV2: median 7, the middle half 5 to 9.5, 20 runs
-GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="227.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="218.3" y="10" width="10.8" height="180"/></g>
 <g><title>main 65726aa · #392 · 2026-12-07 21:40 UTC
 GroupV2: median 7, the middle half 5 to 9.5, 20 runs
-GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="239.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="229.1" y="10" width="10.8" height="180"/></g>
 <g><title>main 7b3d2b5 · #393, #394 · 2026-12-08 21:29 UTC
 GroupV2: median 7, the middle half 5 to 9.5, 20 runs
-GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="250.3" y="10" width="11.3" height="180"/></g>
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="239.9" y="10" width="10.8" height="180"/></g>
+<g><title>main da91f97 · #399 · 2026-12-11 16:08 UTC
+GroupV2: median 7, the middle half 5 to 9.5, 20 runs
+GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class="hit" x="250.6" y="10" width="10.8" height="180"/></g>
 </svg>
 </div>
 <div class="panel">
@@ -437,23 +441,22 @@ GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class
 <line class="grid" x1="30" x2="256" y1="10.0" y2="10.0"/>
 <text class="axis small" x="24" y="14.0" text-anchor="end">50</text>
 <line class="goal" x1="30" x2="256" y1="10.0" y2="10.0"/>
-<text class="axis small" x="256.0" y="205" text-anchor="middle">#393 +1</text>
-<text class="axis small" x="210.8" y="205" text-anchor="middle">#382 +3</text>
-<text class="axis small" x="165.6" y="205" text-anchor="middle">#389 +1</text>
-<text class="axis small" x="120.4" y="205" text-anchor="middle">#369</text>
-<text class="axis small" x="75.2" y="205" text-anchor="middle">#360</text>
-<text class="axis small" x="30.0" y="205" text-anchor="middle">#355</text>
+<text class="axis small" x="256.0" y="205" text-anchor="middle">#399</text>
+<text class="axis small" x="202.2" y="205" text-anchor="middle">#382 +3</text>
+<text class="axis small" x="148.4" y="205" text-anchor="middle">#381</text>
+<text class="axis small" x="94.6" y="205" text-anchor="middle">#370</text>
+<text class="axis small" x="40.8" y="205" text-anchor="middle">#357</text>
 <g class="v2">
-<polygon class="band" points="30.0,172.0 41.3,172.0 52.6,172.0 63.9,172.0 75.2,172.0 86.5,172.0 97.8,172.0 109.1,172.0 120.4,172.0 131.7,172.0 143.0,172.0 154.3,172.0 165.6,172.0 176.9,172.0 188.2,172.0 199.5,172.0 210.8,172.0 222.1,172.0 233.4,172.0 244.7,172.0 256.0,172.0 256.0,175.6 244.7,175.6 233.4,175.6 222.1,175.6 210.8,175.6 199.5,175.6 188.2,175.6 176.9,175.6 165.6,175.6 154.3,175.6 143.0,175.6 131.7,175.6 120.4,175.6 109.1,175.6 97.8,175.6 86.5,175.6 75.2,175.6 63.9,175.6 52.6,175.6 41.3,175.6 30.0,175.6"/>
-<path class="series" d="M30.0 175.6 L41.3 175.6 L52.6 175.6 L63.9 175.6 L75.2 175.6 L86.5 175.6 L97.8 175.6 L109.1 175.6 L120.4 175.6 L131.7 175.6 L143.0 175.6 L154.3 175.6 L165.6 175.6 L176.9 175.6 L188.2 175.6 L199.5 175.6 L210.8 175.6 L222.1 175.6 L233.4 175.6 L244.7 175.6 L256.0 175.6"/>
-<circle class="marker" cx="210.8" cy="175.6" r="4"/>
+<polygon class="band" points="30.0,172.0 40.8,172.0 51.5,172.0 62.3,172.0 73.0,172.0 83.8,172.0 94.6,172.0 105.3,172.0 116.1,172.0 126.9,172.0 137.6,172.0 148.4,172.0 159.1,172.0 169.9,172.0 180.7,172.0 191.4,172.0 202.2,172.0 213.0,172.0 223.7,172.0 234.5,172.0 245.2,172.0 256.0,172.0 256.0,175.6 245.2,175.6 234.5,175.6 223.7,175.6 213.0,175.6 202.2,175.6 191.4,175.6 180.7,175.6 169.9,175.6 159.1,175.6 148.4,175.6 137.6,175.6 126.9,175.6 116.1,175.6 105.3,175.6 94.6,175.6 83.8,175.6 73.0,175.6 62.3,175.6 51.5,175.6 40.8,175.6 30.0,175.6"/>
+<path class="series" d="M30.0 175.6 L40.8 175.6 L51.5 175.6 L62.3 175.6 L73.0 175.6 L83.8 175.6 L94.6 175.6 L105.3 175.6 L116.1 175.6 L126.9 175.6 L137.6 175.6 L148.4 175.6 L159.1 175.6 L169.9 175.6 L180.7 175.6 L191.4 175.6 L202.2 175.6 L213.0 175.6 L223.7 175.6 L234.5 175.6 L245.2 175.6 L256.0 175.6"/>
+<circle class="marker" cx="202.2" cy="175.6" r="4"/>
 </g>
 <g class="v3">
-<polygon class="band" points="30.0,143.2 41.3,143.2 52.6,143.2 63.9,145.9 75.2,145.9 86.5,145.9 97.8,145.9 109.1,145.9 120.4,145.9 131.7,145.9 143.0,145.9 154.3,145.9 165.6,145.9 176.9,145.9 188.2,145.9 199.5,145.9 210.8,143.2 222.1,143.2 233.4,143.2 244.7,143.2 256.0,143.2 256.0,165.7 244.7,165.7 233.4,165.7 222.1,165.7 210.8,165.7 199.5,165.7 188.2,165.7 176.9,165.7 165.6,165.7 154.3,165.7 143.0,165.7 131.7,165.7 120.4,165.7 109.1,165.7 97.8,165.7 86.5,165.7 75.2,165.7 63.9,165.7 52.6,164.8 41.3,164.8 30.0,164.8"/>
-<path class="series" d="M30.0 154.0 L41.3 154.0 L52.6 154.0 L63.9 159.4 L75.2 159.4 L86.5 159.4 L97.8 159.4 L109.1 159.4 L120.4 159.4 L131.7 159.4 L143.0 159.4 L154.3 159.4 L165.6 159.4 L176.9 159.4 L188.2 159.4 L199.5 159.4 L210.8 154.0 L222.1 154.0 L233.4 154.0 L244.7 154.0 L256.0 154.0"/>
-<circle class="marker" cx="63.9" cy="159.4" r="4"/>
-<circle class="marker" cx="131.7" cy="159.4" r="4"/>
-<circle class="marker" cx="210.8" cy="154.0" r="4"/>
+<polygon class="band" points="30.0,143.2 40.8,143.2 51.5,143.2 62.3,145.9 73.0,145.9 83.8,145.9 94.6,145.9 105.3,145.9 116.1,145.9 126.9,145.9 137.6,145.9 148.4,145.9 159.1,145.9 169.9,145.9 180.7,145.9 191.4,145.9 202.2,143.2 213.0,143.2 223.7,143.2 234.5,143.2 245.2,143.2 256.0,143.2 256.0,165.7 245.2,165.7 234.5,165.7 223.7,165.7 213.0,165.7 202.2,165.7 191.4,165.7 180.7,165.7 169.9,165.7 159.1,165.7 148.4,165.7 137.6,165.7 126.9,165.7 116.1,165.7 105.3,165.7 94.6,165.7 83.8,165.7 73.0,165.7 62.3,165.7 51.5,164.8 40.8,164.8 30.0,164.8"/>
+<path class="series" d="M30.0 154.0 L40.8 154.0 L51.5 154.0 L62.3 159.4 L73.0 159.4 L83.8 159.4 L94.6 159.4 L105.3 159.4 L116.1 159.4 L126.9 159.4 L137.6 159.4 L148.4 159.4 L159.1 159.4 L169.9 159.4 L180.7 159.4 L191.4 159.4 L202.2 154.0 L213.0 154.0 L223.7 154.0 L234.5 154.0 L245.2 154.0 L256.0 154.0"/>
+<circle class="marker" cx="62.3" cy="159.4" r="4"/>
+<circle class="marker" cx="126.9" cy="159.4" r="4"/>
+<circle class="marker" cx="202.2" cy="154.0" r="4"/>
 </g>
 <g class="v3">
 <rect class="key" x="266.0" y="152.5" width="10" height="3" rx="1.5"/>
@@ -465,67 +468,70 @@ GroupV3: median 13.5, the middle half 11.75 to 22.25, 20 runs</title><rect class
 </g>
 <g><title>main 66fefb9 · #355 · 2026-11-20 12:25 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="24.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="24.6" y="10" width="10.8" height="180"/></g>
 <g><title>main ce916b8 · #357 · 2026-11-21 01:44 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="35.6" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="35.4" y="10" width="10.8" height="180"/></g>
 <g><title>main 90c4128 · #359 · 2026-11-24 10:52 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="47.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 7 to 13, 20 runs</title><rect class="hit" x="46.1" y="10" width="10.8" height="180"/></g>
 <g><title>main e1d76cf · #349 · 2026-11-24 15:57 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="58.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="56.9" y="10" width="10.8" height="180"/></g>
 <g><title>main 3ab70ec · #360 · 2026-11-24 17:29 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="69.6" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="67.7" y="10" width="10.8" height="180"/></g>
 <g><title>main 8b9cd8e · #364 · 2026-11-25 06:48 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="80.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="78.4" y="10" width="10.8" height="180"/></g>
 <g><title>main c7c0c1b · #370 · 2026-11-25 15:21 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="92.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="89.2" y="10" width="10.8" height="180"/></g>
 <g><title>main 92cfdde · #367 · 2026-11-26 06:33 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="103.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="100.0" y="10" width="10.8" height="180"/></g>
 <g><title>main 661ee71 · #369 · 2026-11-27 09:07 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="114.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="110.7" y="10" width="10.8" height="180"/></g>
 <g><title>main 1723c1d · #371 · 2026-11-27 15:04 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="126.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="121.5" y="10" width="10.8" height="180"/></g>
 <g><title>main 25f062a · #379 · 2026-11-27 20:38 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="137.3" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="132.2" y="10" width="10.8" height="180"/></g>
 <g><title>main df43053 · #381 · 2026-11-28 06:09 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="148.7" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="143.0" y="10" width="10.8" height="180"/></g>
 <g><title>main 9aa9eee · #389, #388 · 2026-12-02 21:47 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="159.9" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="153.8" y="10" width="10.8" height="180"/></g>
 <g><title>main e2eb965 · #376 · 2026-12-02 22:08 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="171.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="164.5" y="10" width="10.8" height="180"/></g>
 <g><title>main 2d83ba1 · #377 · 2026-12-02 22:31 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="182.5" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="175.3" y="10" width="10.8" height="180"/></g>
 <g><title>main 20dd810 · #391 · 2026-12-03 05:35 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="193.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 8.5, the middle half 6.75 to 12.25, 20 runs</title><rect class="hit" x="186.0" y="10" width="10.8" height="180"/></g>
 <g><title>main e4e9554 · #382, #383, #386, #387 · 2026-12-04 21:07 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="205.2" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="196.8" y="10" width="10.8" height="180"/></g>
 <g><title>main df2e5c3 · #375 · 2026-12-05 04:29 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="216.4" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="207.6" y="10" width="10.8" height="180"/></g>
 <g><title>main 2ebbde5 · #396 · 2026-12-07 21:09 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="227.8" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="218.3" y="10" width="10.8" height="180"/></g>
 <g><title>main 65726aa · #392 · 2026-12-07 21:40 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="239.0" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="229.1" y="10" width="10.8" height="180"/></g>
 <g><title>main 7b3d2b5 · #393, #394 · 2026-12-08 21:29 UTC
 GroupV2: median 4, the middle half 4 to 5, 20 runs
-GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="250.3" y="10" width="11.3" height="180"/></g>
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="239.9" y="10" width="10.8" height="180"/></g>
+<g><title>main da91f97 · #399 · 2026-12-11 16:08 UTC
+GroupV2: median 4, the middle half 4 to 5, 20 runs
+GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit" x="250.6" y="10" width="10.8" height="180"/></g>
 </svg>
 </div>
 </div>
@@ -535,6 +541,7 @@ GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit"
 <div class="wide"><table class="rates">
 <thead><tr><th>commit</th><th class="n">GroupV2 0.5% loss</th><th class="n">GroupV2 1% loss</th><th class="n">GroupV2 5% loss</th><th class="n">GroupV3 0.5% loss</th><th class="n">GroupV3 1% loss</th><th class="n">GroupV3 5% loss</th></tr></thead>
 <tbody>
+<tr><td><code>da91f97</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">13.5</td><td class="n">10</td></tr>
 <tr><td><code>7b3d2b5</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">13.5</td><td class="n">10</td></tr>
 <tr><td><code>65726aa</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">13.5</td><td class="n">10</td></tr>
 <tr><td><code>2ebbde5</code></td><td class="n">8.5</td><td class="n">7</td><td class="n">4</td><td class="n">25.5</td><td class="n">13.5</td><td class="n">10</td></tr>
@@ -567,6 +574,7 @@ GroupV3: median 10, the middle half 6.75 to 13, 20 runs</title><rect class="hit"
 <div class="wide"><table class="changes">
 <thead><tr><th>Measured (UTC)</th><th>Commit</th><th>Pull request</th><th>GroupV2</th><th>GroupV3</th><th></th></tr></thead>
 <tbody>
+<tr class="quiet"><td class="when">2026-12-11 16:08</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/da91f97d38a0df16f34ba83fdba470c9222dbcd6"><code>da91f97</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/399">#399</a> refactor: simplify Direct initialization</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/da91f97d38a0df16f34ba83fdba470c9222dbcd6/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
 <tr class="quiet"><td class="when">2026-12-08 21:29</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/7b3d2b51a76d671429e8a79711def61249abf95c"><code>7b3d2b5</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/393">#393</a> refactor(storage): replace ConversationKind with the type&#x27;s own name, <a href="https://github.com/logos-messaging/logos-chat/pull/394">#394</a> feat(mls): add an OpenMLS storage provider per conversation</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/7b3d2b51a76d671429e8a79711def61249abf95c/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
 <tr class="quiet"><td class="when">2026-12-07 21:40</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/65726aa0596b0808e8cc81ef87594c306d0cc8bb"><code>65726aa</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/392">#392</a> chore: separate cargo-deny CI check</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/65726aa0596b0808e8cc81ef87594c306d0cc8bb/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
 <tr class="quiet"><td class="when">2026-12-07 21:09</td><td><a href="https://github.com/logos-messaging/logos-chat/commit/2ebbde537442726b140e3129cd642e9308664b02"><code>2ebbde5</code></a></td><td class="pr"><a href="https://github.com/logos-messaging/logos-chat/pull/396">#396</a> fix(deps): update serde_json to 1.0.157</td><td><span class="chip same">nothing moved</span></td><td><span class="chip same">nothing moved</span></td><td><a href="main/2ebbde537442726b140e3129cd642e9308664b02/d8db967ab1be80c821be7e4dadde2ff2b081f7b7/">its runs</a></td></tr>
