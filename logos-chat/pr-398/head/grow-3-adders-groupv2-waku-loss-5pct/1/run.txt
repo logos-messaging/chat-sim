@@ -1,7 +1,7 @@
-200 members, default group timers, one process, 2130.959s on a virtual clock in 9.629s of wall time, seed 0, network seed 1, loss 0.05, welcome loss 0.05
+200 members, default group timers, one process, 2130.959s on a virtual clock in 8.696s of wall time, seed 0, network seed 1, loss 0.05, welcome loss 0.05
 5 main branches ran side by side: trunk at epoch 10, 5 main, 5 sub, 8 fell behind, 4 behind at the end, 1 never joined
 not checked: a `grow` step expects no outcome
-load average 3.39 at the start, 3.02 at the end
+load average 3.71 at the start, 3.44 at the end
 
 member   installation  arrived  passed  held  lost  errors
 saro         f95e254c     1715    1623     0    92     156
@@ -218,10 +218,10 @@ line   kind  from  forked at  epoch  members
 3       sub     1          8      8        1
 4      main     0          6      6        1
 5       sub     1          9     10        2
-6       sub     1         10     10        1
-7       sub     5         10     12        3
+6       sub     5         10     12        3
+7       sub     1         10     10        1
 8      main     0         10     10        1
-9       sub     7         12     12        1
+9       sub     6         12     12        1
 fell behind: mira at epoch 3, kes at epoch 4, peer11 at epoch 7, peer12 at epoch 5, saro at epoch 8, peer14 at epoch 8, peer16 at epoch 8, peer24 at epoch 9
 behind at the end: saro, mira, peer14, peer16
 never joined: peer31

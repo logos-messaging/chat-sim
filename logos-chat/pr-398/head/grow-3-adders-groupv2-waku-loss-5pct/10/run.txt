@@ -1,50 +1,50 @@
-200 members, default group timers, one process, 1510.350s on a virtual clock in 1.305s of wall time, seed 9, network seed 10, loss 0.05, welcome loss 0.05
-6 main branches ran side by side: trunk at epoch 13, 6 main, 0 sub, 15 fell behind, 5 behind at the end, 2 never joined
+200 members, default group timers, one process, 2769.659s on a virtual clock in 6.620s of wall time, seed 9, network seed 10, loss 0.05, welcome loss 0.05
+6 main branches ran side by side: trunk at epoch 13, 6 main, 4 sub, 9 fell behind, 5 behind at the end, 5 never joined
 not checked: a `grow` step expects no outcome
-load average 3.03 at the start, 3.03 at the end
+load average 2.40 at the start, 2.36 at the end
 
 member   installation  arrived  passed  held  lost  errors
-saro         1b23d61a      499     477     0    22      16
-raya         cfb7447c      540     509     0    31       0
-pax          95091e03      495     466     0    29      41
-mira         a259dee3      488     468     0    20       0
-kes          b9e0bb08      474     445     0    29       0
-tomo         6654e2aa      482     460     0    22      16
-peer7        a5692432      464     438     0    26       0
-peer8        e7cedc4a      470     449     0    21      16
-peer9        16a50b44      447     425     0    22      15
-peer10       5b279618      407     380     0    27       0
-peer11       e7064b5b      411     395     0    16      16
-peer12       be032783      423     395     0    28       0
-peer13       65e203b8      399     381     0    18       0
-peer14       3b1b5899      372     362     0    10      15
-peer15       0aa62c54      334     314     0    20       0
-peer16       9d7b6379      301     286     0    15      14
-peer17       48ca32ee      302     286     0    16      16
+saro         1b23d61a     1948    1844     4   100     258
+raya         cfb7447c     1993    1897     4    92       0
+pax          95091e03     1951    1850     4    97     249
+mira         a259dee3     1946    1848     4    94     260
+kes          b9e0bb08     1857    1763     4    90      50
+tomo         6654e2aa     1854    1766     4    84     290
+peer7        a5692432     1919    1826     3    90     257
+peer8        e7cedc4a     1919    1819     3    97     252
+peer9        16a50b44     1755    1672     3    80     352
+peer10       5b279618     1731    1634     3    94     304
+peer11       e7064b5b     1868    1776     4    88      35
+peer12       be032783     1859    1756     3   100     251
+peer13       65e203b8     1874    1794     3    77      36
+peer14       3b1b5899     1753    1664     4    85     211
+peer15       0aa62c54     1795    1708     4    83     250
+peer16       9d7b6379     1674    1595     4    75     213
+peer17       48ca32ee     1665    1583     3    79     105
 peer18       887ac496        1       0     0     1       0
-peer19       5ed461ce      128     118     0    10       0
-peer20       6484583b        0       0     0     0       0
-peer21       98afa58e       37      35     0     2       0
-peer22       1fcc4282        0       0     0     0       0
-peer23       345f9daa        0       0     0     0       0
-peer24       10003019        0       0     0     0       0
-peer25       a61ab809        0       0     0     0       0
-peer26       54534f7c        0       0     0     0       0
-peer27       7df241a2        0       0     0     0       0
-peer28       4865965e        0       0     0     0       0
-peer29       d719fa09        0       0     0     0       0
-peer30       01d49d13        0       0     0     0       0
-peer31       bf64641a        0       0     0     0       0
-peer32       7158a5a4        0       0     0     0       0
-peer33       ce5e9bee        0       0     0     0       0
-peer34       88237f9e        0       0     0     0       0
-peer35       75290136        0       0     0     0       0
-peer36       355f5535        0       0     0     0       0
-peer37       da058811        0       0     0     0       0
-peer38       03de0115        0       0     0     0       0
+peer19       5ed461ce     1628    1519     2   107     488
+peer20       6484583b     1504    1424     2    78      24
+peer21       98afa58e     1570    1484     3    83     206
+peer22       1fcc4282     1453    1382     4    67     247
+peer23       345f9daa     1456    1366     4    86     444
+peer24       10003019        1       0     0     1       0
+peer25       a61ab809     1060    1005     4    51      69
+peer26       54534f7c     1250    1185     2    63     199
+peer27       7df241a2     1107    1055     3    49     202
+peer28       4865965e     1108    1048     2    58     155
+peer29       d719fa09     1109    1057     2    50     151
+peer30       01d49d13     1057     996     3    58     181
+peer31       bf64641a     1056     991     3    62     140
+peer32       7158a5a4      695     658     4    33      24
+peer33       ce5e9bee      362     343     4    15       2
+peer34       88237f9e      617     584     4    29       0
+peer35       75290136       20      16     4     0       1
+peer36       355f5535      378     357     3    18       0
+peer37       da058811       19      15     4     0       1
+peer38       03de0115        1       0     0     1       0
 peer39       04d1b7c7        0       0     0     0       0
 peer40       ae53afd7        0       0     0     0       0
-peer41       a2ba191b        0       0     0     0       0
+peer41       a2ba191b      141     131     3     7       0
 peer42       32a6cf47        0       0     0     0       0
 peer43       e6e1f89e        0       0     0     0       0
 peer44       16608197        0       0     0     0       0
@@ -206,18 +206,22 @@ peer199      2bd82c30        0       0     0     0       0
 peer200      5b263191        0       0     0     0       0
 
 inbound error                                                                 frames  members
-DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     165        9
+DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))    5907       32
 
-6 main branches ran side by side: trunk at epoch 13, 6 main, 0 sub, 15 fell behind, 5 behind at the end, 2 never joined
-12 rounds, 20 joiners, 0 of the adders refused a whole round, the longest 180.000s
+6 main branches ran side by side: trunk at epoch 13, 6 main, 4 sub, 9 fell behind, 5 behind at the end, 5 never joined
+21 rounds, 40 joiners, 0 of the adders refused a whole round, the longest 180.000s
 
 line   kind  from  forked at  epoch  members
-0     trunk     -          -     13        9
-1      main     0          4      4        1
-2      main     0         10     10        1
-3      main     0         11     11        6
-4      main     0         11     11        1
-5      main     0         11     11        1
-fell behind: raya at epoch 3, kes at epoch 3, peer12 at epoch 8, pax at epoch 9, saro at epoch 10, mira at epoch 11, tomo at epoch 10, peer8 at epoch 10, peer9 at epoch 10, peer11 at epoch 10, peer14 at epoch 10, peer16 at epoch 10, peer17 at epoch 10, peer13 at epoch 12, peer15 at epoch 12
-behind at the end: raya, mira, peer12, peer13, peer15
-never joined: peer18, peer20
+0     trunk     -          -     13       11
+1      main     0          4      6        2
+2      main     0         10     15        7
+3       sub     2         11     13        3
+4      main     0         12     18        8
+5       sub     2         15     15        1
+6       sub     4         15     15        1
+7       sub     1          6      6        1
+8      main     0         13     13        1
+9      main     0         13     13        1
+fell behind: raya at epoch 3, kes at epoch 3, peer11 at epoch 10, peer13 at epoch 10, peer17 at epoch 10, peer14 at epoch 14, peer16 at epoch 14, peer19 at epoch 14, peer23 at epoch 14
+behind at the end: raya, peer11, peer13, peer14, peer16
+never joined: peer18, peer24, peer38, peer39, peer40

@@ -217,14 +217,14 @@
   },
   "load": {
     "start": [
-      2.4111328125,
-      0.98681640625,
-      0.36669921875
+      2.76318359375,
+      1.2392578125,
+      0.46826171875
     ],
     "end": [
-      2.3779296875,
-      1.00390625,
-      0.37548828125
+      2.76318359375,
+      1.2392578125,
+      0.46826171875
     ]
   },
   "nodes": [
@@ -445,7 +445,7 @@
       "account": "70656572",
       "app_id": "35343535653866643639",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 26
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 27
       },
       "installation": "d3db6d5a",
       "name": "peer7",
@@ -457,8 +457,8 @@
           "arrived": 331,
           "dropped": {
             "cut": 0,
-            "loss": 19,
-            "welcome_loss": 1,
+            "loss": 18,
+            "welcome_loss": 2,
             "withheld": 0
           },
           "held": 0,
@@ -474,8 +474,8 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 19,
-        "welcome_loss": 1
+        "loss": 18,
+        "welcome_loss": 2
       }
     },
     {
@@ -806,7 +806,7 @@
       "account": "70656572",
       "app_id": "61616132303666626639",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 146
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 147
       },
       "installation": "9ce884aa",
       "name": "peer17",
@@ -818,8 +818,8 @@
           "arrived": 210,
           "dropped": {
             "cut": 0,
-            "loss": 9,
-            "welcome_loss": 0,
+            "loss": 8,
+            "welcome_loss": 1,
             "withheld": 0
           },
           "held": 0,
@@ -835,7 +835,8 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 9
+        "loss": 8,
+        "welcome_loss": 1
       }
     },
     {
@@ -6551,5 +6552,5 @@
   },
   "rig": "one process",
   "virtual_s": 1177.55,
-  "wall_s": 0.914145305
+  "wall_s": 0.874189292
 }

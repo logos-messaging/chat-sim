@@ -1,28 +1,28 @@
-200 members, default group timers, one process, 872.250s on a virtual clock in 0.959s of wall time, seed 6, network seed 7, loss 0.05, welcome loss 0.05
-5 main branches ran side by side: trunk at epoch 8, 5 main, 0 sub, 5 fell behind, 2 behind at the end, 1 never joined
+200 members, default group timers, one process, 1051.750s on a virtual clock in 1.579s of wall time, seed 6, network seed 7, loss 0.05, welcome loss 0.05
+7 main branches ran side by side: trunk at epoch 10, 7 main, 1 sub, 4 fell behind, 0 behind at the end, 1 never joined
 not checked: a `grow` step expects no outcome
-load average 2.41 at the start, 2.41 at the end
+load average 3.00 at the start, 2.76 at the end
 
 member   installation  arrived  passed  held  lost  errors
-saro         29400213      386     372     0    14      25
-raya         8c984bdc      386     370     0    16      22
-pax          e76d10d6      367     347     0    20      26
-mira         2b83956f      384     367     0    17      29
-kes          f9a13250      360     344     0    16      21
-tomo         92b31dc6      361     347     0    14      98
-peer7        c1583d09      362     347     0    15      98
-peer8        b5f92e8b      328     304     0    24      95
-peer9        10b362dd      327     298     0    29      17
-peer10       be68c541      329     310     0    19      17
-peer11       a82db5c2      303     294     0     9      23
-peer12       f5a058fa      222     206     0    16      18
+saro         29400213      564     543     0    21      13
+raya         8c984bdc      564     539     0    25      15
+pax          e76d10d6      535     505     0    30      13
+mira         2b83956f      564     542     0    22      29
+kes          f9a13250      539     512     0    27       8
+tomo         92b31dc6      538     516     0    22      23
+peer7        c1583d09      538     510     0    28      20
+peer8        b5f92e8b      508     476     0    32      32
+peer9        10b362dd      508     467     0    41       7
+peer10       be68c541      507     480     0    27      11
+peer11       a82db5c2      483     465     0    18       7
+peer12       f5a058fa      403     379     0    24      44
 peer13       9c838929        1       0     0     1       0
-peer14       0032a174      223     211     0    12      18
-peer15       5f32a2c8       11      11     0     0       0
-peer16       d193f589        0       0     0     0       0
-peer17       38799ab6        0       0     0     0       0
-peer18       731d9a4a        0       0     0     0       0
-peer19       884178ab        0       0     0     0       0
+peer14       0032a174      403     380     0    23       7
+peer15       5f32a2c8      311     297     0    14       4
+peer16       d193f589      241     231     0    10       4
+peer17       38799ab6       44      42     0     2       4
+peer18       731d9a4a       43      38     0     5       1
+peer19       884178ab       40      37     0     3       2
 peer20       364745e8        0       0     0     0       0
 peer21       7ef5df55        0       0     0     0       0
 peer22       04af79e0        0       0     0     0       0
@@ -206,17 +206,19 @@ peer199      8d68979a        0       0     0     0       0
 peer200      e597beb3        0       0     0     0       0
 
 inbound error                                                                 frames  members
-DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     507       13
+DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     244       18
 
-5 main branches ran side by side: trunk at epoch 8, 5 main, 0 sub, 5 fell behind, 2 behind at the end, 1 never joined
-8 rounds, 14 joiners, 0 of the adders refused a whole round, the longest 180.000s
+7 main branches ran side by side: trunk at epoch 10, 7 main, 1 sub, 4 fell behind, 0 behind at the end, 1 never joined
+10 rounds, 18 joiners, 0 of the adders refused a whole round, the longest 180.000s
 
 line   kind  from  forked at  epoch  members
-0     trunk     -          -      8        9
+0     trunk     -          -     10        7
 1      main     0          4      4        1
-2      main     0          7      7        2
+2      main     0          7      8        2
 3      main     0          7      7        1
-4      main     0          8      8        1
-fell behind: tomo at epoch 6, peer7 at epoch 6, peer8 at epoch 6, saro at epoch 7, pax at epoch 7
-behind at the end: saro, pax
+4       sub     2          8      8        1
+5      main     0          9      9        1
+6      main     0         10     10        4
+7      main     0         10     10        1
+fell behind: tomo at epoch 6, peer7 at epoch 6, peer8 at epoch 6, peer12 at epoch 8
 never joined: peer13

@@ -1,28 +1,28 @@
-200 members, default group timers, one process, 874.200s on a virtual clock in 0.822s of wall time, seed 19, network seed 20, loss 0.01, welcome loss 0.01
-6 main branches ran side by side: trunk at epoch 9, 6 main, 0 sub, 2 fell behind, 0 behind at the end, 0 never joined
+200 members, default group timers, one process, 845.100s on a virtual clock in 0.644s of wall time, seed 19, network seed 20, loss 0.01, welcome loss 0.01
+5 main branches ran side by side: trunk at epoch 9, 5 main, 0 sub, 2 fell behind, 0 behind at the end, 0 never joined
 not checked: a `grow` step expects no outcome
-load average 2.27 at the start, 2.27 at the end
+load average 1.66 at the start, 1.66 at the end
 
 member   installation  arrived  passed  held  lost  errors
-saro         31fa7bca      249     245     0     4      18
-raya         0de1fa1b      257     253     0     4       0
-pax          47ba3f94      253     253     0     0      19
-mira         408d6533      256     253     0     3      16
-kes          1a2a55b1      237     235     0     2      24
-tomo         d9109f61      236     230     0     6      19
-peer7        bb88bb3f      248     243     0     5       0
-peer8        442a9ca6      210     208     0     2      18
-peer9        5274aae0      209     207     0     2      19
-peer10       61b521b3      166     165     0     1      17
-peer11       b0789edd      176     175     0     1      17
-peer12       919947e6      168     168     0     0      34
-peer13       3236abef      122     121     0     1      19
-peer14       6e97aa74      121     119     0     2      19
-peer15       a2ec3a9f      119     117     0     2      19
-peer16       ce6c4c14       79      79     0     0      33
-peer17       4c58b15d       80      79     0     1      32
-peer18       d243723c       54      54     0     0      29
-peer19       348eef3b        5       5     0     0       0
+saro         31fa7bca      247     243     0     4      10
+raya         0de1fa1b      255     251     0     4       0
+pax          47ba3f94      251     251     0     0      10
+mira         408d6533      250     248     0     2      10
+kes          1a2a55b1      235     233     0     2       9
+tomo         d9109f61      234     228     0     6      10
+peer7        bb88bb3f      246     241     0     5       0
+peer8        442a9ca6      208     206     0     2      10
+peer9        5274aae0      207     205     0     2      10
+peer10       61b521b3      163     162     0     1       9
+peer11       b0789edd      174     173     0     1      10
+peer12       919947e6      168     168     0     0      44
+peer13       3236abef      120     119     0     1      10
+peer14       6e97aa74      119     117     0     2       9
+peer15       a2ec3a9f      117     116     0     1      10
+peer16       ce6c4c14       82      82     0     0      10
+peer17       4c58b15d       83      82     0     1      10
+peer18       d243723c       51      51     0     0      37
+peer19       348eef3b        1       1     0     0       0
 peer20       f2c64bcc        0       0     0     0       0
 peer21       a9aead4a        0       0     0     0       0
 peer22       29129023        0       0     0     0       0
@@ -206,16 +206,15 @@ peer199      3459fcbd        0       0     0     0       0
 peer200      a2da92ad        0       0     0     0       0
 
 inbound error                                                                 frames  members
-DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     352       16
+DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     218       16
 
-6 main branches ran side by side: trunk at epoch 9, 6 main, 0 sub, 2 fell behind, 0 behind at the end, 0 never joined
+5 main branches ran side by side: trunk at epoch 9, 5 main, 0 sub, 2 fell behind, 0 behind at the end, 0 never joined
 9 rounds, 18 joiners, 0 of the adders refused a whole round, the longest 180.000s
 
 line   kind  from  forked at  epoch  members
-0     trunk     -          -      9       10
+0     trunk     -          -      9       14
 1      main     0          5      5        1
-2      main     0          7      7        1
-3      main     0          8      8        4
-4      main     0          7      7        1
-5      main     0          9      9        2
+2      main     0          8      8        2
+3      main     0          7      7        1
+4      main     0          9      9        1
 fell behind: peer7 at epoch 4, raya at epoch 6

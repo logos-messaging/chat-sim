@@ -217,14 +217,14 @@
   },
   "load": {
     "start": [
-      1.955078125,
-      0.74072265625,
-      0.2705078125
+      2.79736328125,
+      1.12158203125,
+      0.4130859375
     ],
     "end": [
-      1.87841796875,
-      0.7451171875,
-      0.27490234375
+      2.5205078125,
+      1.11669921875,
+      0.419921875
     ]
   },
   "nodes": [
@@ -244,8 +244,8 @@
           "arrived": 1292,
           "dropped": {
             "cut": 0,
-            "loss": 11,
-            "welcome_loss": 1,
+            "loss": 12,
+            "welcome_loss": 0,
             "withheld": 0
           },
           "held": 0,
@@ -261,8 +261,7 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 11,
-        "welcome_loss": 1
+        "loss": 12
       }
     },
     {
@@ -987,7 +986,7 @@
       "account": "70656572",
       "app_id": "39316262353665653862",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 8
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 7
       },
       "installation": "d233d49e",
       "name": "peer22",
@@ -996,7 +995,7 @@
         "cut": [],
         "delay_ms": 517,
         "frames": {
-          "arrived": 886,
+          "arrived": 883,
           "dropped": {
             "cut": 0,
             "loss": 5,
@@ -1004,7 +1003,7 @@
             "withheld": 0
           },
           "held": 0,
-          "passed": 881
+          "passed": 878
         },
         "loss": 0.01,
         "own": [
@@ -1068,7 +1067,7 @@
         "cut": [],
         "delay_ms": 543,
         "frames": {
-          "arrived": 882,
+          "arrived": 885,
           "dropped": {
             "cut": 0,
             "loss": 7,
@@ -1076,7 +1075,7 @@
             "withheld": 0
           },
           "held": 0,
-          "passed": 875
+          "passed": 878
         },
         "loss": 0.01,
         "own": [
@@ -6785,7 +6784,7 @@
           "peer30"
         ],
         "refused": [],
-        "settled_s": 101.05
+        "settled_s": 101.0
       },
       {
         "adders": [
@@ -6857,6 +6856,6 @@
     "trunk_epoch": 20
   },
   "rig": "one process",
-  "virtual_s": 2133.05,
-  "wall_s": 6.377047259
+  "virtual_s": 2133.0,
+  "wall_s": 8.618647957
 }

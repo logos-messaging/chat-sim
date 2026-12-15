@@ -1,46 +1,46 @@
-200 members, default group timers, one process, 1783.050s on a virtual clock in 6.295s of wall time, seed 1, network seed 2, loss 0.005, welcome loss 0.005
-5 main branches ran side by side: trunk at epoch 18, 5 main, 0 sub, 5 fell behind, 2 behind at the end, 1 never joined
+200 members, default group timers, one process, 1837.500s on a virtual clock in 6.794s of wall time, seed 1, network seed 2, loss 0.005, welcome loss 0.005
+6 main branches ran side by side: trunk at epoch 19, 6 main, 0 sub, 5 fell behind, 0 behind at the end, 1 never joined
 not checked: a `grow` step expects no outcome
-load average 2.65 at the start, 2.60 at the end
+load average 4.23 at the start, 3.97 at the end
 
 member   installation  arrived  passed  held  lost  errors
-saro         01469e2a     1000     996     0     4       3
-raya         4c454e6d      995     990     0     5       3
-pax          cc2e7d1e      995     988     0     7       3
-mira         57769c86     1004    1002     0     2       2
-kes          361310e5      977     973     0     4       0
-tomo         8bb4f9de      984     975     0     9       0
-peer7        7e06dea5      948     946     0     2       3
-peer8        6b9208f4      961     956     0     5       0
-peer9        45bfa798      930     927     0     3     174
-peer10       6524481b      920     914     0     6       3
-peer11       ecbeb26b      888     879     0     9       3
-peer12       326027d3      872     867     0     5       3
-peer13       db8cff00      821     817     0     4       3
-peer14       804b55e6      820     814     0     6     174
-peer15       490debbe      789     787     0     2       3
-peer16       e5aeb9e3      788     782     0     6       3
-peer17       bfffe31e      702     699     0     3       3
-peer18       aece090a      708     703     0     5       3
-peer19       f336d055      707     705     0     2       3
-peer20       108704f1      643     642     0     1       3
-peer21       5053dc73      642     638     0     4       3
+saro         01469e2a      944     940     0     4       2
+raya         4c454e6d      939     934     0     5       2
+pax          cc2e7d1e      939     932     0     7       2
+mira         57769c86      941     939     0     2       6
+kes          361310e5      914     910     0     4       0
+tomo         8bb4f9de      919     910     0     9       2
+peer7        7e06dea5      897     895     0     2       2
+peer8        6b9208f4      896     891     0     5       2
+peer9        45bfa798      870     867     0     3       2
+peer10       6524481b      863     857     0     6       2
+peer11       ecbeb26b      826     817     0     9       0
+peer12       326027d3      816     811     0     5       2
+peer13       db8cff00      765     761     0     4       2
+peer14       804b55e6      761     756     0     5       2
+peer15       490debbe      733     731     0     2       2
+peer16       e5aeb9e3      732     726     0     6       4
+peer17       bfffe31e      653     650     0     3       2
+peer18       aece090a      645     640     0     5       2
+peer19       f336d055      651     649     0     2       2
+peer20       108704f1      587     586     0     1       2
+peer21       5053dc73      586     582     0     4       2
 peer22       46b3b08b        0       0     0     0       0
-peer23       071f881e      541     540     0     1       3
-peer24       5173100c      538     537     0     1       3
-peer25       5787be4a      548     547     0     1       2
-peer26       49d1a660      486     485     0     1       3
-peer27       9cc4f24d      485     484     0     1       3
-peer28       ab9833fe      368     368     0     0       3
-peer29       3799f396      367     365     0     2       2
-peer30       8f837d2e      366     365     0     1       3
-peer31       01b0cb8e      281     280     0     1       3
-peer32       6dded4d3      280     278     0     2       3
-peer33       7dfd3590      279     279     0     0       3
-peer34       13e16c17      160     159     0     1       0
-peer35       d7d6370a      158     157     0     1       0
-peer36       b042319a      159     158     0     1       0
-peer37       3e784065        0       0     0     0       0
+peer23       071f881e      485     484     0     1       2
+peer24       5173100c      482     482     0     0       2
+peer25       5787be4a      485     484     0     1       6
+peer26       49d1a660      430     429     0     1       2
+peer27       9cc4f24d      429     428     0     1       2
+peer28       ab9833fe      311     311     0     0       2
+peer29       3799f396      310     308     0     2       2
+peer30       8f837d2e      309     308     0     1       2
+peer31       01b0cb8e      224     223     0     1       2
+peer32       6dded4d3      223     221     0     2       2
+peer33       7dfd3590      222     222     0     0       2
+peer34       13e16c17       80      80     0     0       2
+peer35       d7d6370a       78      77     0     1       2
+peer36       b042319a       79      78     0     1       2
+peer37       3e784065        6       6     0     0       0
 peer38       7d4d5ac3        0       0     0     0       0
 peer39       5570ce64        0       0     0     0       0
 peer40       faad3bf1        0       0     0     0       0
@@ -206,17 +206,17 @@ peer199      c3f66e36        0       0     0     0       0
 peer200      6e1a308e        0       0     0     0       0
 
 inbound error                                                                 frames  members
-DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     426       29
+DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))      76       33
 
-5 main branches ran side by side: trunk at epoch 18, 5 main, 0 sub, 5 fell behind, 2 behind at the end, 1 never joined
-18 rounds, 35 joiners, 0 of the adders refused a whole round, the longest 180.000s
+6 main branches ran side by side: trunk at epoch 19, 6 main, 0 sub, 5 fell behind, 0 behind at the end, 1 never joined
+19 rounds, 36 joiners, 0 of the adders refused a whole round, the longest 180.000s
 
 line   kind  from  forked at  epoch  members
-0     trunk     -          -     18       30
+0     trunk     -          -     19       31
 1      main     0         14     14        1
 2      main     0         16     16        1
 3      main     0         16     16        1
-4      main     0         18     18        2
+4      main     0         18     18        1
+5      main     0         18     18        1
 fell behind: kes at epoch 13, mira at epoch 15, peer25 at epoch 15, tomo at epoch 17, peer8 at epoch 17
-behind at the end: tomo, peer8
 never joined: peer22

@@ -1,7 +1,7 @@
-200 members, default group timers, one process, 1419.300s on a virtual clock in 2.212s of wall time, seed 12, network seed 13, loss 0.01, welcome loss 0.01
+200 members, default group timers, one process, 1419.300s on a virtual clock in 2.904s of wall time, seed 12, network seed 13, loss 0.01, welcome loss 0.01
 5 main branches ran side by side: trunk at epoch 13, 5 main, 0 sub, 4 fell behind, 1 behind at the end, 0 never joined
 not checked: a `grow` step expects no outcome
-load average 2.13 at the start, 2.13 at the end
+load average 3.12 at the start, 2.95 at the end
 
 member   installation  arrived  passed  held  lost  errors
 saro         08bfd586      709     705     0     4       0
@@ -16,14 +16,14 @@ peer9        dd0bcd82      677     673     0     4       0
 peer10       26f59616      645     633     0    12       3
 peer11       bf3c6f32      623     616     0     7       0
 peer12       96d17544      625     622     0     3       0
-peer13       a0b3f948      581     574     0     7      38
+peer13       a0b3f948      569     562     0     7       0
 peer14       6cac2090      570     567     0     3       0
-peer15       ead3183f      567     564     0     3       0
+peer15       ead3183f      579     576     0     3      39
 peer16       461776c6      545     535     0    10       0
 peer17       b5d51fbb      474     469     0     5       0
 peer18       62e9fa72      472     467     0     5       0
 peer19       5844928f      473     468     0     5       0
-peer20       920372be      419     412     0     7       2
+peer20       920372be      419     412     0     7       3
 peer21       5866b538      407     400     0     7       0
 peer22       ea5ef839      409     407     0     2       0
 peer23       0f5b7ab6      195     192     0     3       0
@@ -206,7 +206,7 @@ peer199      f060bb70        0       0     0     0       0
 peer200      c0b65159        0       0     0     0       0
 
 inbound error                                                                 frames  members
-DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))      82        4
+DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))      84        4
 
 5 main branches ran side by side: trunk at epoch 13, 5 main, 0 sub, 4 fell behind, 1 behind at the end, 0 never joined
 13 rounds, 25 joiners, 0 of the adders refused a whole round, the longest 180.000s

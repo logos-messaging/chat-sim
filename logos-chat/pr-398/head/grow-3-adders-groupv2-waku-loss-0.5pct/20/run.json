@@ -217,14 +217,14 @@
   },
   "load": {
     "start": [
-      1.21630859375,
-      1.00927734375,
-      0.46826171875
+      1.4912109375,
+      1.09521484375,
+      0.486328125
     ],
     "end": [
-      1.19873046875,
-      1.0087890625,
-      0.47119140625
+      1.4912109375,
+      1.09521484375,
+      0.486328125
     ]
   },
   "nodes": [
@@ -232,7 +232,7 @@
       "account": "7361726f",
       "app_id": "65313433636630366632",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "31fa7bca",
       "name": "saro",
@@ -241,15 +241,15 @@
         "cut": [],
         "delay_ms": 518,
         "frames": {
-          "arrived": 499,
+          "arrived": 370,
           "dropped": {
             "cut": 0,
             "loss": 4,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 494
+          "held": 0,
+          "passed": 366
         },
         "loss": 0.005,
         "own": [
@@ -268,7 +268,7 @@
       "account": "72617961",
       "app_id": "62393663383465393861",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "0de1fa1b",
       "name": "raya",
@@ -277,15 +277,15 @@
         "cut": [],
         "delay_ms": 529,
         "frames": {
-          "arrived": 505,
+          "arrived": 376,
           "dropped": {
             "cut": 0,
             "loss": 2,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 502
+          "held": 0,
+          "passed": 374
         },
         "loss": 0.005,
         "own": [
@@ -304,7 +304,7 @@
       "account": "706178",
       "app_id": "33386365353263303464",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "47ba3f94",
       "name": "pax",
@@ -313,15 +313,15 @@
         "cut": [],
         "delay_ms": 543,
         "frames": {
-          "arrived": 503,
+          "arrived": 374,
           "dropped": {
             "cut": 0,
-            "loss": 4,
+            "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 498
+          "held": 0,
+          "passed": 373
         },
         "loss": 0.005,
         "own": [
@@ -333,14 +333,14 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 4
+        "loss": 1
       }
     },
     {
       "account": "6d697261",
       "app_id": "66653764653932313062",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "408d6533",
       "name": "mira",
@@ -349,15 +349,15 @@
         "cut": [],
         "delay_ms": 567,
         "frames": {
-          "arrived": 502,
+          "arrived": 373,
           "dropped": {
             "cut": 0,
             "loss": 2,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 499
+          "held": 0,
+          "passed": 371
         },
         "loss": 0.005,
         "own": [
@@ -376,7 +376,7 @@
       "account": "6b6573",
       "app_id": "31383237623365396264",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 18
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 3
       },
       "installation": "1a2a55b1",
       "name": "kes",
@@ -385,15 +385,15 @@
         "cut": [],
         "delay_ms": 606,
         "frames": {
-          "arrived": 487,
+          "arrived": 358,
           "dropped": {
             "cut": 0,
             "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 485
+          "held": 0,
+          "passed": 357
         },
         "loss": 0.005,
         "own": [
@@ -412,7 +412,7 @@
       "account": "746f6d6f",
       "app_id": "36626665346637353837",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 21
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 5
       },
       "installation": "d9109f61",
       "name": "tomo",
@@ -421,15 +421,15 @@
         "cut": [],
         "delay_ms": 636,
         "frames": {
-          "arrived": 482,
+          "arrived": 349,
           "dropped": {
             "cut": 0,
-            "loss": 4,
+            "loss": 3,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 477
+          "held": 0,
+          "passed": 346
         },
         "loss": 0.005,
         "own": [
@@ -441,7 +441,7 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 4
+        "loss": 3
       }
     },
     {
@@ -455,15 +455,15 @@
         "cut": [],
         "delay_ms": 388,
         "frames": {
-          "arrived": 484,
+          "arrived": 363,
           "dropped": {
             "cut": 0,
-            "loss": 8,
+            "loss": 7,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 475
+          "held": 0,
+          "passed": 356
         },
         "loss": 0.005,
         "own": [
@@ -475,14 +475,14 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 8
+        "loss": 7
       }
     },
     {
       "account": "70656572",
       "app_id": "36346135643234373131",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "442a9ca6",
       "name": "peer8",
@@ -491,55 +491,19 @@
         "cut": [],
         "delay_ms": 424,
         "frames": {
-          "arrived": 459,
-          "dropped": {
-            "cut": 0,
-            "loss": 3,
-            "welcome_loss": 0,
-            "withheld": 0
-          },
-          "held": 1,
-          "passed": 455
-        },
-        "loss": 0.005,
-        "own": [
-          "36346135643234373131"
-        ],
-        "seed": 20,
-        "welcome_loss": 0.005,
-        "withheld": null
-      },
-      "seated": true,
-      "network_dropped": {
-        "loss": 3
-      }
-    },
-    {
-      "account": "70656572",
-      "app_id": "39623739396638356530",
-      "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
-      },
-      "installation": "5274aae0",
-      "name": "peer9",
-      "network": {
-        "armed": false,
-        "cut": [],
-        "delay_ms": 463,
-        "frames": {
-          "arrived": 456,
+          "arrived": 330,
           "dropped": {
             "cut": 0,
             "loss": 2,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 453
+          "held": 0,
+          "passed": 328
         },
         "loss": 0.005,
         "own": [
-          "39623739396638356530"
+          "36346135643234373131"
         ],
         "seed": 20,
         "welcome_loss": 0.005,
@@ -552,9 +516,45 @@
     },
     {
       "account": "70656572",
+      "app_id": "39623739396638356530",
+      "inbound_errors": {
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
+      },
+      "installation": "5274aae0",
+      "name": "peer9",
+      "network": {
+        "armed": false,
+        "cut": [],
+        "delay_ms": 463,
+        "frames": {
+          "arrived": 327,
+          "dropped": {
+            "cut": 0,
+            "loss": 1,
+            "welcome_loss": 0,
+            "withheld": 0
+          },
+          "held": 0,
+          "passed": 326
+        },
+        "loss": 0.005,
+        "own": [
+          "39623739396638356530"
+        ],
+        "seed": 20,
+        "welcome_loss": 0.005,
+        "withheld": null
+      },
+      "seated": true,
+      "network_dropped": {
+        "loss": 1
+      }
+    },
+    {
+      "account": "70656572",
       "app_id": "66646235323435626463",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "61b521b3",
       "name": "peer10",
@@ -563,15 +563,15 @@
         "cut": [],
         "delay_ms": 500,
         "frames": {
-          "arrived": 414,
+          "arrived": 285,
           "dropped": {
             "cut": 0,
-            "loss": 3,
+            "loss": 2,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 410
+          "held": 0,
+          "passed": 283
         },
         "loss": 0.005,
         "own": [
@@ -583,14 +583,14 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 3
+        "loss": 2
       }
     },
     {
       "account": "70656572",
       "app_id": "31333764346336383463",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 38
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 48
       },
       "installation": "b0789edd",
       "name": "peer11",
@@ -599,15 +599,15 @@
         "cut": [],
         "delay_ms": 513,
         "frames": {
-          "arrived": 385,
+          "arrived": 281,
           "dropped": {
             "cut": 0,
             "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 383
+          "held": 0,
+          "passed": 280
         },
         "loss": 0.005,
         "own": [
@@ -626,7 +626,7 @@
       "account": "70656572",
       "app_id": "34363530656438376465",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 88
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 37
       },
       "installation": "919947e6",
       "name": "peer12",
@@ -635,15 +635,15 @@
         "cut": [],
         "delay_ms": 522,
         "frames": {
-          "arrived": 429,
+          "arrived": 299,
           "dropped": {
             "cut": 0,
             "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 427
+          "held": 0,
+          "passed": 298
         },
         "loss": 0.005,
         "own": [
@@ -662,7 +662,7 @@
       "account": "70656572",
       "app_id": "35326136616263613964",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "3236abef",
       "name": "peer13",
@@ -671,15 +671,15 @@
         "cut": [],
         "delay_ms": 536,
         "frames": {
-          "arrived": 371,
+          "arrived": 242,
           "dropped": {
             "cut": 0,
             "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 369
+          "held": 0,
+          "passed": 241
         },
         "loss": 0.005,
         "own": [
@@ -698,7 +698,7 @@
       "account": "70656572",
       "app_id": "31363463663435643766",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "6e97aa74",
       "name": "peer14",
@@ -707,15 +707,15 @@
         "cut": [],
         "delay_ms": 554,
         "frames": {
-          "arrived": 370,
+          "arrived": 241,
           "dropped": {
             "cut": 0,
-            "loss": 2,
+            "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 367
+          "held": 0,
+          "passed": 241
         },
         "loss": 0.005,
         "own": [
@@ -726,15 +726,13 @@
         "withheld": null
       },
       "seated": true,
-      "network_dropped": {
-        "loss": 2
-      }
+      "network_dropped": {}
     },
     {
       "account": "70656572",
       "app_id": "66393364653838656163",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 19
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "a2ec3a9f",
       "name": "peer15",
@@ -743,15 +741,15 @@
         "cut": [],
         "delay_ms": 583,
         "frames": {
-          "arrived": 368,
+          "arrived": 239,
           "dropped": {
             "cut": 0,
             "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 367
+          "held": 0,
+          "passed": 239
         },
         "loss": 0.005,
         "own": [
@@ -768,7 +766,7 @@
       "account": "70656572",
       "app_id": "63383130363739346634",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 38
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "ce6c4c14",
       "name": "peer16",
@@ -777,15 +775,15 @@
         "cut": [],
         "delay_ms": 622,
         "frames": {
-          "arrived": 312,
+          "arrived": 203,
           "dropped": {
             "cut": 0,
-            "loss": 3,
+            "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 308
+          "held": 0,
+          "passed": 202
         },
         "loss": 0.005,
         "own": [
@@ -797,14 +795,14 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 3
+        "loss": 1
       }
     },
     {
       "account": "70656572",
       "app_id": "61663262386638383331",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 37
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 4
       },
       "installation": "4c58b15d",
       "name": "peer17",
@@ -813,15 +811,15 @@
         "cut": [],
         "delay_ms": 313,
         "frames": {
-          "arrived": 313,
+          "arrived": 204,
           "dropped": {
             "cut": 0,
             "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 311
+          "held": 0,
+          "passed": 203
         },
         "loss": 0.005,
         "own": [
@@ -840,7 +838,7 @@
       "account": "70656572",
       "app_id": "33626231316566316130",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 34
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 3
       },
       "installation": "d243723c",
       "name": "peer18",
@@ -849,15 +847,15 @@
         "cut": [],
         "delay_ms": 404,
         "frames": {
-          "arrived": 285,
+          "arrived": 152,
           "dropped": {
             "cut": 0,
-            "loss": 1,
+            "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 283
+          "held": 0,
+          "passed": 152
         },
         "loss": 0.005,
         "own": [
@@ -868,9 +866,7 @@
         "withheld": null
       },
       "seated": true,
-      "network_dropped": {
-        "loss": 1
-      }
+      "network_dropped": {}
     },
     {
       "account": "70656572",
@@ -883,15 +879,15 @@
         "cut": [],
         "delay_ms": 441,
         "frames": {
-          "arrived": 251,
+          "arrived": 128,
           "dropped": {
             "cut": 0,
-            "loss": 2,
+            "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 248
+          "held": 0,
+          "passed": 127
         },
         "loss": 0.005,
         "own": [
@@ -903,15 +899,13 @@
       },
       "seated": true,
       "network_dropped": {
-        "loss": 2
+        "loss": 1
       }
     },
     {
       "account": "70656572",
       "app_id": "31366630383066376536",
-      "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 2
-      },
+      "inbound_errors": {},
       "installation": "f2c64bcc",
       "name": "peer20",
       "network": {
@@ -919,15 +913,15 @@
         "cut": [],
         "delay_ms": 486,
         "frames": {
-          "arrived": 132,
+          "arrived": 14,
           "dropped": {
             "cut": 0,
             "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 131
+          "held": 0,
+          "passed": 14
         },
         "loss": 0.005,
         "own": [
@@ -951,15 +945,15 @@
         "cut": [],
         "delay_ms": 506,
         "frames": {
-          "arrived": 181,
+          "arrived": 62,
           "dropped": {
             "cut": 0,
-            "loss": 1,
+            "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 179
+          "held": 0,
+          "passed": 62
         },
         "loss": 0.005,
         "own": [
@@ -970,9 +964,7 @@
         "withheld": null
       },
       "seated": true,
-      "network_dropped": {
-        "loss": 1
-      }
+      "network_dropped": {}
     },
     {
       "account": "70656572",
@@ -985,53 +977,19 @@
         "cut": [],
         "delay_ms": 517,
         "frames": {
-          "arrived": 180,
-          "dropped": {
-            "cut": 0,
-            "loss": 2,
-            "welcome_loss": 0,
-            "withheld": 0
-          },
-          "held": 1,
-          "passed": 177
-        },
-        "loss": 0.005,
-        "own": [
-          "34633765666134653338"
-        ],
-        "seed": 20,
-        "welcome_loss": 0.005,
-        "withheld": null
-      },
-      "seated": true,
-      "network_dropped": {
-        "loss": 2
-      }
-    },
-    {
-      "account": "70656572",
-      "app_id": "38666631363535366532",
-      "inbound_errors": {},
-      "installation": "84493fdd",
-      "name": "peer23",
-      "network": {
-        "armed": false,
-        "cut": [],
-        "delay_ms": 529,
-        "frames": {
-          "arrived": 7,
+          "arrived": 61,
           "dropped": {
             "cut": 0,
             "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 6
+          "held": 0,
+          "passed": 61
         },
         "loss": 0.005,
         "own": [
-          "38666631363535366532"
+          "34633765666134653338"
         ],
         "seed": 20,
         "welcome_loss": 0.005,
@@ -1044,22 +1002,22 @@
       "account": "70656572",
       "app_id": "35353031306163623330",
       "inbound_errors": {},
-      "installation": "f24a2d8b",
-      "name": "peer24",
+      "installation": "84493fdd",
+      "name": "peer23",
       "network": {
         "armed": false,
         "cut": [],
-        "delay_ms": 543,
+        "delay_ms": 529,
         "frames": {
-          "arrived": 101,
+          "arrived": 16,
           "dropped": {
             "cut": 0,
             "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 100
+          "held": 0,
+          "passed": 16
         },
         "loss": 0.005,
         "own": [
@@ -1074,7 +1032,37 @@
     },
     {
       "account": "70656572",
-      "app_id": "64353932356164303933",
+      "app_id": null,
+      "inbound_errors": {},
+      "installation": "f24a2d8b",
+      "name": "peer24",
+      "network": {
+        "armed": false,
+        "cut": [],
+        "delay_ms": 543,
+        "frames": {
+          "arrived": 0,
+          "dropped": {
+            "cut": 0,
+            "loss": 0,
+            "welcome_loss": 0,
+            "withheld": 0
+          },
+          "held": 0,
+          "passed": 0
+        },
+        "loss": 0.005,
+        "own": [],
+        "seed": 20,
+        "welcome_loss": 0.005,
+        "withheld": null
+      },
+      "seated": true,
+      "network_dropped": {}
+    },
+    {
+      "account": "70656572",
+      "app_id": null,
       "inbound_errors": {},
       "installation": "1bc29a7d",
       "name": "peer25",
@@ -1083,30 +1071,28 @@
         "cut": [],
         "delay_ms": 566,
         "frames": {
-          "arrived": 4,
+          "arrived": 0,
           "dropped": {
             "cut": 0,
             "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 3
+          "held": 0,
+          "passed": 0
         },
         "loss": 0.005,
-        "own": [
-          "64353932356164303933"
-        ],
+        "own": [],
         "seed": 20,
         "welcome_loss": 0.005,
         "withheld": null
       },
-      "seated": true,
+      "seated": false,
       "network_dropped": {}
     },
     {
       "account": "70656572",
-      "app_id": "31353764396665396530",
+      "app_id": null,
       "inbound_errors": {},
       "installation": "67784531",
       "name": "peer26",
@@ -1115,7 +1101,7 @@
         "cut": [],
         "delay_ms": 604,
         "frames": {
-          "arrived": 1,
+          "arrived": 0,
           "dropped": {
             "cut": 0,
             "loss": 0,
@@ -1123,22 +1109,20 @@
             "withheld": 0
           },
           "held": 0,
-          "passed": 1
+          "passed": 0
         },
         "loss": 0.005,
-        "own": [
-          "31353764396665396530"
-        ],
+        "own": [],
         "seed": 20,
         "welcome_loss": 0.005,
         "withheld": null
       },
-      "seated": true,
+      "seated": false,
       "network_dropped": {}
     },
     {
       "account": "70656572",
-      "app_id": "64313236356131373438",
+      "app_id": null,
       "inbound_errors": {},
       "installation": "a51c5350",
       "name": "peer27",
@@ -1147,25 +1131,23 @@
         "cut": [],
         "delay_ms": 634,
         "frames": {
-          "arrived": 3,
+          "arrived": 0,
           "dropped": {
             "cut": 0,
             "loss": 0,
             "welcome_loss": 0,
             "withheld": 0
           },
-          "held": 1,
-          "passed": 2
+          "held": 0,
+          "passed": 0
         },
         "loss": 0.005,
-        "own": [
-          "64313236356131373438"
-        ],
+        "own": [],
         "seed": 20,
         "welcome_loss": 0.005,
         "withheld": null
       },
-      "seated": true,
+      "seated": false,
       "network_dropped": {}
     },
     {
@@ -6369,14 +6351,20 @@
   "unchecked": "a `grow` step expects no outcome",
   "verdict": null,
   "at_tip": null,
-  "seated": 27,
+  "seated": 24,
   "grow": {
-    "behind": [],
+    "behind": [
+      "peer19"
+    ],
     "ended": "5 main branches ran side by side",
     "fell_behind": [
       {
         "epoch": 4,
         "name": "peer7"
+      },
+      {
+        "epoch": 10,
+        "name": "peer19"
       }
     ],
     "lines": [
@@ -6397,35 +6385,32 @@
           "peer13",
           "peer14",
           "peer15",
+          "peer16",
+          "peer17",
+          "peer18",
           "peer19",
           "peer21",
           "peer22",
-          "peer25",
-          "peer27"
+          "peer23"
         ]
       },
       {
-        "epoch": 7,
+        "epoch": 6,
         "forked_at": 5,
         "from": 0,
         "kind": "main",
         "members": [
           "peer7",
-          "peer23"
+          "peer20"
         ]
       },
       {
-        "epoch": 10,
+        "epoch": 8,
         "forked_at": 8,
         "from": 0,
         "kind": "main",
         "members": [
-          "peer11",
-          "peer16",
-          "peer17",
-          "peer18",
-          "peer24",
-          "peer26"
+          "peer11"
         ]
       },
       {
@@ -6435,15 +6420,6 @@
         "kind": "main",
         "members": [
           "peer12"
-        ]
-      },
-      {
-        "epoch": 7,
-        "forked_at": 7,
-        "from": 1,
-        "kind": "sub",
-        "members": [
-          "peer20"
         ]
       },
       {
@@ -6457,7 +6433,9 @@
       }
     ],
     "main": 5,
-    "never_joined": [],
+    "never_joined": [
+      "peer24"
+    ],
     "removed": [],
     "rounds": [
       {
@@ -6550,13 +6528,13 @@
       },
       {
         "adders": [
-          "peer11"
+          "peer12"
         ],
         "joiners": [
           "peer18"
         ],
         "refused": [],
-        "settled_s": 71.85
+        "settled_s": 72.3
       },
       {
         "adders": [
@@ -6566,7 +6544,7 @@
           "peer19"
         ],
         "refused": [],
-        "settled_s": 72.1
+        "settled_s": 72.05
       },
       {
         "adders": [
@@ -6580,12 +6558,12 @@
           "peer22"
         ],
         "refused": [],
-        "settled_s": 168.15
+        "settled_s": 180.0
       },
       {
         "adders": [
           "peer7",
-          "peer16"
+          "peer15"
         ],
         "joiners": [
           "peer23",
@@ -6593,25 +6571,11 @@
         ],
         "refused": [],
         "settled_s": 180.0
-      },
-      {
-        "adders": [
-          "peer22",
-          "peer16",
-          "saro"
-        ],
-        "joiners": [
-          "peer25",
-          "peer26",
-          "peer27"
-        ],
-        "refused": [],
-        "settled_s": 54.65
       }
     ],
     "trunk_epoch": 11
   },
   "rig": "one process",
-  "virtual_s": 1151.509,
-  "wall_s": 1.974261792
+  "virtual_s": 1108.45,
+  "wall_s": 1.604611016
 }

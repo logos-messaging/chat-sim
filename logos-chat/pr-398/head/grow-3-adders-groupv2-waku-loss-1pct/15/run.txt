@@ -1,7 +1,7 @@
-200 members, default group timers, one process, 2133.050s on a virtual clock in 6.377s of wall time, seed 14, network seed 15, loss 0.01, welcome loss 0.01
+200 members, default group timers, one process, 2133.000s on a virtual clock in 8.619s of wall time, seed 14, network seed 15, loss 0.01, welcome loss 0.01
 6 main branches ran side by side: trunk at epoch 20, 6 main, 0 sub, 8 fell behind, 5 behind at the end, 3 never joined
 not checked: a `grow` step expects no outcome
-load average 1.96 at the start, 1.88 at the end
+load average 2.80 at the start, 2.52 at the end
 
 member   installation  arrived  passed  held  lost  errors
 saro         5063c981     1292    1280     0    12       8
@@ -25,9 +25,9 @@ peer18       67d635b5     1030    1020     0    10       8
 peer19       e0ca5a4b     1050    1044     0     6      56
 peer20       562ca94e      996     985     0    11       8
 peer21       d5d031a5      990     980     0    10       7
-peer22       d233d49e      886     881     0     5       8
+peer22       d233d49e      883     878     0     5       7
 peer23       c65c4bb2      894     889     0     5      13
-peer24       f2d9ceed      882     875     0     7       8
+peer24       f2d9ceed      885     878     0     7       8
 peer25       9ef14c69      809     800     0     9      93
 peer26       bcecf890      829     820     0     9       8
 peer27       95e60744      753     748     0     5       8
@@ -206,7 +206,7 @@ peer199      aa5dccce        0       0     0     0       0
 peer200      936ec274        0       0     0     0       0
 
 inbound error                                                                 frames  members
-DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     430       31
+DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))     429       31
 
 6 main branches ran side by side: trunk at epoch 20, 6 main, 0 sub, 8 fell behind, 5 behind at the end, 3 never joined
 20 rounds, 42 joiners, 0 of the adders refused a whole round, the longest 180.000s

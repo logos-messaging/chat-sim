@@ -217,14 +217,14 @@
   },
   "load": {
     "start": [
-      1.9443359375,
-      0.63232421875,
-      0.234375
+      2.244140625,
+      0.9697265625,
+      0.365234375
     ],
     "end": [
-      2.029296875,
-      0.671875,
-      0.24951171875
+      2.14404296875,
+      0.970703125,
+      0.36865234375
     ]
   },
   "nodes": [
@@ -439,7 +439,7 @@
       "account": "70656572",
       "app_id": "30626336663932626561",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 70
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 69
       },
       "installation": "99eda065",
       "name": "peer7",
@@ -512,7 +512,7 @@
       "account": "70656572",
       "app_id": "38366166363236316663",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 69
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 68
       },
       "installation": "790f3c28",
       "name": "peer9",
@@ -581,7 +581,7 @@
       "account": "70656572",
       "app_id": "31646534363433653566",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 70
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 69
       },
       "installation": "ec2db029",
       "name": "peer11",
@@ -653,7 +653,7 @@
       "account": "70656572",
       "app_id": "62356534303661323132",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 72
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 71
       },
       "installation": "3d49e196",
       "name": "peer13",
@@ -719,7 +719,7 @@
       "account": "70656572",
       "app_id": "63613330373231656465",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 54
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 64
       },
       "installation": "55e5d919",
       "name": "peer15",
@@ -791,7 +791,7 @@
       "account": "70656572",
       "app_id": "39343437383731383633",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 53
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 62
       },
       "installation": "5c51fb81",
       "name": "peer17",
@@ -861,7 +861,7 @@
       "account": "70656572",
       "app_id": "39653863353763393538",
       "inbound_errors": {
-        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 51
+        "DeMlsError(Mls(ProcessMessage(ValidationError(UnableToDecrypt(AeadError)))))": 50
       },
       "installation": "747ee919",
       "name": "peer19",
@@ -870,7 +870,7 @@
         "cut": [],
         "delay_ms": 441,
         "frames": {
-          "arrived": 104,
+          "arrived": 103,
           "dropped": {
             "cut": 0,
             "loss": 6,
@@ -878,7 +878,7 @@
             "withheld": 0
           },
           "held": 0,
-          "passed": 98
+          "passed": 97
         },
         "loss": 0.05,
         "own": [
@@ -6342,7 +6342,7 @@
       "tomo",
       "peer12"
     ],
-    "ended": "8 main branches ran side by side",
+    "ended": "9 main branches ran side by side",
     "fell_behind": [
       {
         "epoch": 1,
@@ -6379,9 +6379,9 @@
           "raya",
           "kes",
           "tomo",
+          "peer8",
           "peer12",
-          "peer15",
-          "peer17"
+          "peer19"
         ]
       },
       {
@@ -6410,8 +6410,34 @@
         "from": 0,
         "kind": "main",
         "members": [
-          "peer8",
-          "peer19"
+          "peer9"
+        ]
+      },
+      {
+        "epoch": 10,
+        "forked_at": 10,
+        "from": 0,
+        "kind": "main",
+        "members": [
+          "peer17"
+        ]
+      },
+      {
+        "epoch": 10,
+        "forked_at": 10,
+        "from": 0,
+        "kind": "main",
+        "members": [
+          "peer7"
+        ]
+      },
+      {
+        "epoch": 10,
+        "forked_at": 10,
+        "from": 0,
+        "kind": "main",
+        "members": [
+          "peer15"
         ]
       },
       {
@@ -6431,27 +6457,9 @@
         "members": [
           "peer13"
         ]
-      },
-      {
-        "epoch": 10,
-        "forked_at": 10,
-        "from": 0,
-        "kind": "main",
-        "members": [
-          "peer9"
-        ]
-      },
-      {
-        "epoch": 10,
-        "forked_at": 10,
-        "from": 0,
-        "kind": "main",
-        "members": [
-          "peer7"
-        ]
       }
     ],
-    "main": 8,
+    "main": 9,
     "never_joined": [
       "pax",
       "peer10",
@@ -6599,5 +6607,5 @@
   },
   "rig": "one process",
   "virtual_s": 1904.1,
-  "wall_s": 0.819942591
+  "wall_s": 1.253288826
 }
