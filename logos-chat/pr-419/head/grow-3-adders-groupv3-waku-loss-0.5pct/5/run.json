@@ -217,14 +217,14 @@
   },
   "load": {
     "start": [
-      1.53125,
-      1.197265625,
-      0.52587890625
+      1.5419921875,
+      1.0556640625,
+      0.44482421875
     ],
     "end": [
-      1.33642578125,
-      1.20654296875,
-      0.59130859375
+      1.24609375,
+      1.0830078125,
+      0.50927734375
     ]
   },
   "nodes": [
@@ -3046,7 +3046,7 @@
         "cut": [],
         "delay_ms": 379,
         "frames": {
-          "arrived": 53,
+          "arrived": 0,
           "dropped": {
             "cut": 0,
             "loss": 0,
@@ -3054,7 +3054,7 @@
             "withheld": 0
           },
           "held": 0,
-          "passed": 53
+          "passed": 0
         },
         "loss": 0.005,
         "own": [],
@@ -3076,15 +3076,15 @@
         "cut": [],
         "delay_ms": 416,
         "frames": {
-          "arrived": 0,
+          "arrived": 49,
           "dropped": {
             "cut": 0,
-            "loss": 0,
+            "loss": 1,
             "welcome_loss": 0,
             "withheld": 0
           },
           "held": 0,
-          "passed": 0
+          "passed": 48
         },
         "loss": 0.005,
         "own": [],
@@ -3093,7 +3093,9 @@
         "withheld": null
       },
       "seated": true,
-      "network_dropped": {}
+      "network_dropped": {
+        "loss": 1
+      }
     },
     {
       "account": "70656572",
@@ -6428,7 +6430,7 @@
           "peer87",
           "peer88",
           "peer89",
-          "peer91"
+          "peer92"
         ]
       },
       {
@@ -6483,7 +6485,7 @@
       "peer83",
       "peer85",
       "peer86",
-      "peer92"
+      "peer91"
     ],
     "removed": [],
     "rounds": [
@@ -7082,5 +7084,5 @@
   },
   "rig": "one process",
   "virtual_s": 8010.0,
-  "wall_s": 84.903402245
+  "wall_s": 81.71004027
 }

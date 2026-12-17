@@ -1,7 +1,7 @@
-200 members, GroupV3, one process, 8010.000s on a virtual clock in 84.903s of wall time, seed 4, network seed 5, loss 0.005, welcome loss 0.005
+200 members, GroupV3, one process, 8010.000s on a virtual clock in 81.710s of wall time, seed 4, network seed 5, loss 0.005, welcome loss 0.005
 the trunk reached epoch 50: trunk at epoch 50, 2 main, 0 sub, 4 fell behind, 0 behind at the end, 39 never joined
 not checked: a `grow` step expects no outcome
-load average 1.53 at the start, 1.34 at the end
+load average 1.54 at the start, 1.25 at the end
 
 member   installation  arrived  passed  held  lost  errors
 saro         81f6402a     1742    1729     0    13       0
@@ -94,8 +94,8 @@ peer87       8e454988      229     228     0     1       0
 peer88       11c9e5e4      140     139     0     1       0
 peer89       f1ccd89a       94      94     0     0       0
 peer90       0de3cb99       24      24     0     0       0
-peer91       41144c68       53      53     0     0       0
-peer92       03e470dd        0       0     0     0       0
+peer91       41144c68        0       0     0     0       0
+peer92       03e470dd       49      48     0     1       0
 peer93       5cba771d        0       0     0     0       0
 peer94       2a20b84b        0       0     0     0       0
 peer95       cdac1847        0       0     0     0       0
@@ -212,4 +212,4 @@ line   kind  from  forked at  epoch  members
 0     trunk     -          -     50       50
 1      main     0         35     37        3
 fell behind: peer17 at epoch 25, peer22 at epoch 30, peer32 at epoch 31, peer17 at epoch 43, peer65 at epoch 48
-never joined: tomo, peer7, peer8, peer11, peer12, peer15, peer16, peer18, peer20, peer21, peer25, peer28, peer30, peer31, peer34, peer35, peer37, peer39, peer40, peer41, peer43, peer44, peer51, peer58, peer59, peer61, peer63, peer64, peer69, peer70, peer73, peer74, peer76, peer78, peer79, peer83, peer85, peer86, peer92
+never joined: tomo, peer7, peer8, peer11, peer12, peer15, peer16, peer18, peer20, peer21, peer25, peer28, peer30, peer31, peer34, peer35, peer37, peer39, peer40, peer41, peer43, peer44, peer51, peer58, peer59, peer61, peer63, peer64, peer69, peer70, peer73, peer74, peer76, peer78, peer79, peer83, peer85, peer86, peer91

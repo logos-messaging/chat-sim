@@ -1,51 +1,51 @@
-200 members, GroupV3, one process, 3189.550s on a virtual clock in 2.503s of wall time, seed 6, network seed 7, loss 0.05, welcome loss 0.05
-5 main branches ran side by side: trunk at epoch 19, 5 main, 0 sub, 0 fell behind, 0 behind at the end, 21 never joined
+200 members, GroupV3, one process, 3310.750s on a virtual clock in 2.721s of wall time, seed 6, network seed 7, loss 0.05, welcome loss 0.05
+5 main branches ran side by side: trunk at epoch 20, 5 main, 0 sub, 2 fell behind, 0 behind at the end, 21 never joined
 not checked: a `grow` step expects no outcome
-load average 3.48 at the start, 3.28 at the end
+load average 3.05 at the start, 2.89 at the end
 
 member   installation  arrived  passed  held  lost  errors
-saro         29400213      417     403     0    14       0
-raya         8c984bdc      412     394     0    18       0
-pax          e76d10d6      401     380     0    21       0
-mira         2b83956f      396     379     0    17       0
+saro         29400213      464     449     0    15       0
+raya         8c984bdc      457     438     0    19       0
+pax          e76d10d6      450     425     0    25       0
+mira         2b83956f      444     427     0    17       0
 kes          f9a13250        0       0     0     0       0
 tomo         92b31dc6        0       0     0     0       0
-peer7        c1583d09      381     366     0    15       0
+peer7        c1583d09      428     409     0    19       0
 peer8        b5f92e8b        0       0     0     0       0
 peer9        10b362dd        0       0     0     0       0
-peer10       be68c541      369     347     0    22       0
-peer11       a82db5c2      350     339     0    11       0
+peer10       be68c541      417     393     0    24       0
+peer11       a82db5c2      397     383     0    14       0
 peer12       f5a058fa        0       0     0     0       0
 peer13       9c838929        1       0     0     1       0
 peer14       0032a174        0       0     0     0       0
-peer15       5f32a2c8      319     304     0    15       0
-peer16       d193f589      301     289     0    12       0
-peer17       38799ab6      285     271     0    14       0
+peer15       5f32a2c8      364     346     0    18       0
+peer16       d193f589      353     339     0    14       0
+peer17       38799ab6        0       0     0     0       0
 peer18       731d9a4a        0       0     0     0       0
-peer19       884178ab        0       0     0     0       0
-peer20       364745e8      264     247     0    17       0
-peer21       7ef5df55      251     233     0    18       0
+peer19       884178ab      337     321     0    16       0
+peer20       364745e8      313     292     0    21       0
+peer21       7ef5df55      300     280     0    20       0
 peer22       04af79e0        0       0     0     0       0
-peer23       4a838b68        0       0     0     0       0
+peer23       4a838b68      270     263     0     7       0
 peer24       699c11ce        0       0     0     0       0
-peer25       69659ea3      222     210     0    12       0
-peer26       c7f8a854      187     170     0    17       0
+peer25       69659ea3        0       0     0     0       0
+peer26       c7f8a854      231     211     0    20       0
 peer27       4b6377fe        0       0     0     0       0
-peer28       0cc61ef7      163     154     0     9       0
-peer29       e3a96598        0       0     0     0       0
+peer28       0cc61ef7        0       0     0     0       0
+peer29       e3a96598      207     200     0     7       0
 peer30       5b4137dc        0       0     0     0       0
 peer31       a86e16f9        0       0     0     0       0
 peer32       525849bb        0       0     0     0       0
-peer33       feee4348      138     133     0     5       0
+peer33       feee4348      177     170     0     7       0
 peer34       e808983f        0       0     0     0       0
-peer35       3756c7a0      107     100     0     7       0
-peer36       00b64334       67      65     0     2       0
-peer37       4e9a06a0        0       0     0     0       0
-peer38       b89fdc5b        0       0     0     0       0
-peer39       5beff1e9       41      36     0     5       0
-peer40       a0f1ab6b        0       0     0     0       0
-peer41       9b345094       19      17     0     2       0
-peer42       6f6256c3        0       0     0     0       0
+peer35       3756c7a0      152     143     0     9       0
+peer36       00b64334        0       0     0     0       0
+peer37       4e9a06a0      128     118     0    10       0
+peer38       b89fdc5b       92      86     0     6       0
+peer39       5beff1e9       93      83     0    10       0
+peer40       a0f1ab6b       50      48     0     2       0
+peer41       9b345094       61      56     0     5       0
+peer42       6f6256c3       13      12     0     1       0
 peer43       52e69920        0       0     0     0       0
 peer44       1c1d785b        0       0     0     0       0
 peer45       e6752068        0       0     0     0       0
@@ -205,13 +205,14 @@ peer198      fbdb7038        0       0     0     0       0
 peer199      8d68979a        0       0     0     0       0
 peer200      e597beb3        0       0     0     0       0
 
-5 main branches ran side by side: trunk at epoch 19, 5 main, 0 sub, 0 fell behind, 0 behind at the end, 21 never joined
-20 rounds, 40 joiners, 0 of the adders refused a whole round, the longest 180.000s
+5 main branches ran side by side: trunk at epoch 20, 5 main, 0 sub, 2 fell behind, 0 behind at the end, 21 never joined
+21 rounds, 43 joiners, 0 of the adders refused a whole round, the longest 180.000s
 
 line   kind  from  forked at  epoch  members
-0     trunk     -          -     19       15
-1      main     0          5      6        2
-2      main     0         16     16        1
-3      main     0         18     18        1
-4      main     0         19     19        1
-never joined: kes, tomo, peer8, peer9, peer12, peer13, peer14, peer18, peer19, peer22, peer23, peer24, peer27, peer29, peer30, peer31, peer32, peer34, peer37, peer38, peer40
+0     trunk     -          -     20       14
+1      main     0          5      7        3
+2      main     0         14     14        2
+3      main     0         17     18        2
+4      main     0         20     20        2
+fell behind: pax at epoch 17, peer10 at epoch 17
+never joined: kes, tomo, peer8, peer9, peer12, peer13, peer14, peer17, peer18, peer22, peer24, peer25, peer27, peer28, peer30, peer31, peer32, peer34, peer36, peer43, peer44
