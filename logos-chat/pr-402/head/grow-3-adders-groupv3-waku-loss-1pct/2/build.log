@@ -1,0 +1,39 @@
+    Updating git repository `https://github.com/logos-messaging/logos-chat`
+    Updating git repository `https://github.com/logos-messaging/sds-rs`
+     Locking 6 packages to latest Rust 1.95.0 compatible versions
+      Adding account v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+      Adding account-log v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+      Adding components v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+      Adding crypto v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+      Adding libchat v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+      Adding sds v0.1.0 (https://github.com/logos-messaging/sds-rs?rev=5c50a1a6ee1500df02f2b376cfd404f89f3d5b52#5c50a1a6)
+    Updating crates.io index
+   Compiling crypto v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+   Compiling account-log v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+   Compiling libchat v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+   Compiling account v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+   Compiling components v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=e797c16fbe56953989cf86df28a889e6a452444d#e797c16f)
+   Compiling network-model v0.1.0 (/home/runner/work/chat-sim/chat-sim/crates/network-model)
+   Compiling harness v0.1.0 (/home/runner/work/chat-sim/chat-sim/crates/harness)
+error[E0432]: unresolved imports `libchat::ConversationMeta`, `libchat::ConversationStore`
+ --> crates/harness/src/mem_store.rs:7:5
+  |
+7 |     ConversationMeta, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
+  |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^ no `ConversationStore` in the root
+  |     |
+  |     no `ConversationMeta` in the root
+  |
+help: a similar name exists in the module
+  |
+7 -     ConversationMeta, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
+7 +     ConversationId, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
+  |
+help: a similar name exists in the module
+  |
+7 -     ConversationMeta, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
+7 +     ConversationMeta, ConversationId, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
+  |
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `harness` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
