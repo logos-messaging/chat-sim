@@ -1,40 +1,22 @@
     Updating git repository `https://github.com/logos-messaging/logos-chat`
-    Updating git repository `https://github.com/logos-messaging/sds-rs`
-     Locking 6 packages to latest Rust 1.95.0 compatible versions
-      Adding account v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-      Adding account-log v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-      Adding components v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-      Adding crypto v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-      Adding libchat v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-      Adding sds v0.1.0 (https://github.com/logos-messaging/sds-rs?rev=76e97bcd053518f34d611cc6db3c34d67eb96125#76e97bcd)
-    Updating crates.io index
-   Compiling crypto v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-   Compiling sds v0.1.0 (https://github.com/logos-messaging/sds-rs?rev=76e97bcd053518f34d611cc6db3c34d67eb96125#76e97bcd)
-   Compiling account-log v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-   Compiling libchat v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-   Compiling account v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-   Compiling components v0.1.0 (https://github.com/logos-messaging/logos-chat?rev=5ad6e7bacfba561fa60e72644ffdbc07fd5cf7b5#5ad6e7ba)
-   Compiling network-model v0.1.0 (/home/runner/work/chat-sim/chat-sim/crates/network-model)
-   Compiling harness v0.1.0 (/home/runner/work/chat-sim/chat-sim/crates/harness)
-error[E0432]: unresolved imports `libchat::ConversationMeta`, `libchat::ConversationStore`
- --> crates/harness/src/mem_store.rs:7:5
-  |
-7 |     ConversationMeta, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
-  |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^ no `ConversationStore` in the root
-  |     |
-  |     no `ConversationMeta` in the root
-  |
-help: a similar name exists in the module
-  |
-7 -     ConversationMeta, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
-7 +     ConversationId, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
-  |
-help: a similar name exists in the module
-  |
-7 -     ConversationMeta, ConversationStore, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
-7 +     ConversationMeta, ConversationId, IdentityStore, KvPair, KvStore, KvTx, Namespace, Scope,
-  |
+error: failed to get `components` as a dependency of package `harness v0.1.0 (/home/runner/work/chat-sim/chat-sim/crates/harness)`
 
-For more information about this error, try `rustc --explain E0432`.
-error: could not compile `harness` (lib) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...
+Caused by:
+  failed to load source for dependency `components`
+
+Caused by:
+  unable to update https://github.com/logos-messaging/logos-chat?rev=9e636379cb967a808f079ee493db9b0dd4922bb8
+
+Caused by:
+  failed to fetch into: /home/runner/.cargo/git/db/logos-chat-5f30b57ded591c59
+
+Caused by:
+  revision 9e636379cb967a808f079ee493db9b0dd4922bb8 not found
+
+Caused by:
+  network failure seems to have happened
+  if a proxy or similar is necessary `net.git-fetch-with-cli` may help here
+  https://doc.rust-lang.org/cargo/reference/config.html#netgit-fetch-with-cli
+
+Caused by:
+  SSL error: unknown error; class=Ssl (16)
