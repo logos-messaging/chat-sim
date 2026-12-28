@@ -1,0 +1,22 @@
+    Updating git repository `https://github.com/logos-messaging/logos-chat`
+error: failed to get `components` as a dependency of package `harness v0.1.0 (/home/runner/work/chat-sim/chat-sim/crates/harness)`
+
+Caused by:
+  failed to load source for dependency `components`
+
+Caused by:
+  unable to update https://github.com/logos-messaging/logos-chat?rev=9e636379cb967a808f079ee493db9b0dd4922bb8
+
+Caused by:
+  failed to fetch into: /home/runner/.cargo/git/db/logos-chat-5f30b57ded591c59
+
+Caused by:
+  revision 9e636379cb967a808f079ee493db9b0dd4922bb8 not found
+
+Caused by:
+  network failure seems to have happened
+  if a proxy or similar is necessary `net.git-fetch-with-cli` may help here
+  https://doc.rust-lang.org/cargo/reference/config.html#netgit-fetch-with-cli
+
+Caused by:
+  SSL error: unknown error; class=Ssl (16)
